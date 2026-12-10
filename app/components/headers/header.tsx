@@ -8,7 +8,6 @@ import SectionLink from "../SectionLink";
 
 const PAGES = [
   { href: "/worldChange", title: "World Change" },
-  { href: "/blogPosts", title: "Blog" },
 ];
 
 const LINK =

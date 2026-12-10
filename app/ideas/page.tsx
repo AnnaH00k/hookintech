@@ -21,7 +21,6 @@ const IDEAS: Idea[] = [
     description:
       "Plattform zum Teilen von Lernmaterialien, AusbildungsHelfer, Studiumsbegleiter (Fortsetzung der FabApp), Webseite und App für effektives Lernen mit Studienorganisation, Statistiken und virtuellen Lernräumen",
     target: "Lernende aller Altersgruppen",
-    link: "/studyvation",
   },
   {
     name: "International Rights / Legal Framework",

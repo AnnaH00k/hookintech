@@ -14,10 +14,9 @@
 
 ## 🌟 About HookInTech
 
-HookInTech is my **personal landing page and blog** that highlights my journey in tech, shares insights, and features stories that inspire change.
+HookInTech is my **personal landing page** that highlights my journey in tech, shares insights, and features stories that inspire change.
 
 🔗 **Live:** [https://www.hookin.tech](https://www.hookin.tech/)  
-📖 **Blog Posts:** [https://www.hookin.tech/blogPosts](https://www.hookin.tech/blogPosts)  
 🌍 **World Change Section:** [https://www.hookin.tech/worldChange](https://www.hookin.tech/worldChange)
 
 ---
@@ -61,7 +60,6 @@ HookInTech is built with a modular architecture that separates concerns effectiv
 ### Key Features:
 
 - 🎓 **Study Management**: Comprehensive study tools with Pomodoro timer and task management
-- 📝 **Blog System**: Dynamic blog posts and article management
 - 🎨 **Interactive UI**: Circuit backgrounds, 3D models, and responsive design
 - 🔐 **Authentication**: Login system with Firebase integration
 - 📊 **Data Visualization**: Charts and analytics for personal tracking
@@ -118,7 +116,6 @@ graph TD
 
     %% Main Pages
     B1 --> B1A["🏠 Home (page.tsx)"]
-    B1 --> B1B["📝 Blog Posts"]
     B1 --> B1C["🎓 Study Sections"]
     B1 --> B1D["💼 Portfolio"]
     B1 --> B1E["🔐 Login"]
@@ -195,7 +192,7 @@ graph TD
     classDef mainClass fill:#e3f2fd,stroke:#1565c0,stroke-width:4px,color:#000000
 
     class A mainClass
-    class B1A,B1B,B1C,B1D,B1E,B1F,B1G,B1H,B1I,B1C1A,B1C1B,B1C1C,B1C1D,B1C1E,B1C1F,B1C1G,B1C1H,B1C1I,B1C1J pageClass
+    class B1A,B1C,B1D,B1E,B1F,B1G,B1H,B1I,B1C1A,B1C1B,B1C1C,B1C1D,B1C1E,B1C1F,B1C1G,B1C1H,B1C1I,B1C1J pageClass
     class B3A,B3B,B3C,B3D,B3E,B3F,B3G,B3B1,B3B2,B3B3,B3B4,C1 componentClass
     class D1,D2 dataClass
     class E1,E2,E3,E4 utilClass

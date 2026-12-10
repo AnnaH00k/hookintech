@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import Cookies from "js-cookie";
 import SubjectForm from "./components/SubjectForm";
@@ -375,7 +374,6 @@ const MainLayout: React.FC = () => {
       <h1 className="text-2xl text-text font-bold text-center">
         { "Welcome to Hooked0nStudys" }
       </h1>
-      <Link className="flex rounded-lg left-4 bottom-4 fixed  p-2 bg-green-900 " href="/login">Log in</Link>
 
       {/* Statistics and Pie Chart */}
       <div className="flex flex-col md:flex-col justify-around items-center w-full max-w-4xl gap-4">

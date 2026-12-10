@@ -2,7 +2,9 @@ import fs from "fs";
 import path from "path";
 
 const APP_FOLDER = path.resolve(process.cwd(), "app");
-const EXCLUDED_FOLDERS = ["api", "components"];
+/** Pages that exist but are not listed. */
+const HIDDEN_PAGES = ["fabapp", "externalProjects"];
+const EXCLUDED_FOLDERS = ["components", ...HIDDEN_PAGES];
 
 /** A folder of the app. Without `href` it only holds other pages. */
 export interface PageNode {

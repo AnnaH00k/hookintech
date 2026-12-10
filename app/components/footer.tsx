@@ -33,11 +33,6 @@ const CONTACTS = [
 
 const PAGES = [
   { href: "/worldChange", title: "World Change" },
-  { href: "/blogPosts", title: "Blog" },
-  { href: "/hookbook", title: "Hookbook" },
-  { href: "/externalProjects", title: "External Projects" },
-  { href: "/openSource", title: "Open Source" },
-  { href: "/ideas", title: "Ideas" },
   { href: "/pageOverview", title: "All pages" },
   { href: "/datasecurity", title: "Datasecurity" },
 ];

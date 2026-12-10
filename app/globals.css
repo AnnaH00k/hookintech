@@ -1,5 +1,3 @@
-@import "./styles/vines.css";
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -97,34 +95,6 @@ body {
     background: linear-gradient(to right, transparent, rgba(10, 17, 9, 0.8));
     pointer-events: none;
   }
-}
-
-/* Add these new styles */
-.vine {
-  animation-play-state: running !important;
-}
-
-.vine:hover {
-  animation-play-state: paused !important;
-}
-
-/* Add a transform layer to handle both animation and mouse interaction */
-.vine::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-/* Ensure transforms work on both layers */
-.vine,
-.vine::before {
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-  transform-style: preserve-3d;
 }
 
 @keyframes wave {

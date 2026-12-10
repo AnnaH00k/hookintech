@@ -14,12 +14,11 @@ export default function ClientLayout({
   const hideHeaderFooter = pathname.includes("hooked0nlife");
   const hideHeaderFooterForPolitics = pathname.includes("hooked0npolitics");
   const hideHeaderFooterForHookBook = pathname.includes("hookbook");
-  const hideHeaderFooterForSwimmingCourses = pathname.includes("swimmingCourses");
   const hideHeaderFooterForfabapp = pathname.includes("fabapp");
 
   return (
     <div className="">
-      {!hideHeaderFooterForHookBook && !hideHeaderFooterForPolitics && !hideHeaderFooter && !hideHeaderFooterForSwimmingCourses && !hideHeaderFooterForfabapp && <Header />}
+      {!hideHeaderFooterForHookBook && !hideHeaderFooterForPolitics && !hideHeaderFooter && !hideHeaderFooterForfabapp && <Header />}
       {hideHeaderFooterForPolitics && <PoliticsHeader />}
 
       {hideHeaderFooter && <LifeHeader />}

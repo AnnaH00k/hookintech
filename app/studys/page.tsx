@@ -75,26 +75,6 @@ const RoadmapNode = ({
   universities,
   index,
 }: StudyCardProps) => {
-  // Create URL-friendly slug from title
-  const slug = title
-    .toLowerCase()
-    .replace(/[()]/g, "") // Remove parentheses
-    .replace(/\s+/g, "-") // Replace spaces with hyphens
-    .replace(/[äöüß]/g, (char) => {
-      // Handle German characters
-      const map: { [key: string]: string } = {
-        ä: "ae",
-        ö: "oe",
-        ü: "ue",
-        ß: "ss",
-      };
-      return map[char] || char;
-    });
-
-  // Only computer science has a page so far.
-  const hasPage = slug === "informatik";
-  const Box = hasPage ? Link : "div";
-
   return (
     <div
       className={`relative flex  ${
@@ -105,8 +85,7 @@ const RoadmapNode = ({
         className={`absolute top-1/2 w-8 h-[2px] bg-[#2A3828] 
         ${index % 2 === 0 ? "right-0" : "left-0"}`}
       />
-      <Box
-        {...({ href: hasPage ? `/studys/${slug}` : undefined } as { href: string })}
+      <div
         className="w-[400px] bg-[#151C14] border border-[#2A3828]/30 rounded-lg p-6
           shadow-[0_4px_12px_rgba(15,25,12,0.5)]
           hover:shadow-[0_6px_16px_rgba(15,25,12,0.6)]
@@ -133,7 +112,7 @@ const RoadmapNode = ({
             {universities.join(" • ")}
           </p>
         </div>
-      </Box>
+      </div>
     </div>
   );
 };
@@ -144,7 +123,7 @@ export default function Studies() {
       <main className="flex flex-col items-center justify-start min-h-screen bg-[#0A1109]/90 py-8 px-4">
         <header className="w-full max-w-7xl flex items-center justify-between mb-12">
           <Link
-            href="/start"
+            href="/"
             className="text-lg text-[#A0A2A0] hover:scale-110 transition-transform p-4 flex items-center gap-2"
           >
             <ArrowLeft size={24} />

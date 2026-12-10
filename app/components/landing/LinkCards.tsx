@@ -1,12 +1,12 @@
 import type { LinkCard } from "@/data/links";
 import Card, { CardTitle } from "../Card";
 
-/** A grid of cards, without a section of its own. */
+/** Cards in rows, the last row as wide as the others. Without a section of its own. */
 export default function LinkCards({ links }: { links: LinkCard[] }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="flex flex-wrap gap-4">
       {links.map(({ title, description, href }) => (
-        <li key={href}>
+        <li key={href} className="grow basis-full sm:basis-[45%] lg:basis-[22%]">
           <Card href={href}>
             <CardTitle>{title}</CardTitle>
             <p className="mt-1 text-moss">{description}</p>

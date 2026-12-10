@@ -5,14 +5,8 @@ export interface LinkCard {
 }
 
 export const FEATURED_LINKS: LinkCard[] = [
-  { title: "Blog Posts", description: "Latest thoughts and insights", href: "/blogPosts" },
   { title: "Hookbook", description: "Writing Tool Idea", href: "/hookbook" },
   { title: "World Change", description: "Making a difference", href: "/worldChange" },
-  {
-    title: "External Projects",
-    description: "Work beyond the site",
-    href: "https://github.com/AnnaH00k",
-  },
   {
     title: "Photography",
     description: "Some of my shots for sale on 500px",

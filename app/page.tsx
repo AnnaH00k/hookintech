@@ -1,7 +1,6 @@
 import { FEATURED_LINKS } from "@/data/links";
 import CircuitBackground from "./components/CircuitBackground";
 import Footer from "./components/footer";
-import HiddenStartButton from "./components/HiddenStartButton";
 import Hero from "./components/landing/Hero";
 import LabCard from "./components/landing/LabCard";
 import LabPhotos from "./components/landing/LabPhotos";
@@ -29,7 +28,6 @@ export default function Home() {
         </Section>
         <TeamSelect />
         <LabPhotos />
-        <HiddenStartButton />
       </main>
       <Footer />
     </div>
