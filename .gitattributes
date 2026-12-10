@@ -1,0 +1,4 @@
+* text=auto
+# Linux and macOS cannot run it with Windows line ends.
+gradlew text eol=lf
+*.bat text eol=crlf

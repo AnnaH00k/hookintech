@@ -34,3 +34,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Kotlin Multiplatform
+.gradle/
+.kotlin/
+**/build/
+local.properties
+.idea/
+*.iml
+iosApp/**/xcuserdata/
+iosApp/**/*.xcuserstate
+kotlin-js-store/node_modules/
