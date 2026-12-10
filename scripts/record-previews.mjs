@@ -4,7 +4,7 @@
  *   npm install --prefix <any folder> playwright ffmpeg-static
  *   node scripts/record-previews.mjs <that folder> [name ...]
  *
- * The tools stay out of package.json on purpose: the website itself does not need them.
+ * The tools stay out of the build on purpose: the website itself does not need them.
  */
 import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
@@ -17,7 +17,7 @@ const require = createRequire(path.resolve(toolFolder, "package.json"));
 const { chromium } = require("playwright");
 const ffmpeg = require("ffmpeg-static");
 
-const OUTPUT = path.resolve("public/videos");
+const OUTPUT = path.resolve("web/src/jsMain/resources/videos");
 const VIEWPORT = { width: 1440, height: 900 };
 const FPS = 30;
 const PIXELS_PER_SECOND = 210;
