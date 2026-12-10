@@ -5,7 +5,8 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.FloatBuffer
 
-class AndroidGl : Gl {
+/** Every frame starts with the color [ground]: red, green, blue and opacity. */
+class AndroidGl(private val ground: FloatArray = FloatArray(4)) : Gl {
     /** Takes data over to OpenGL. Grows when needed, and is never thrown away. */
     private var transfer = newTransfer(INITIAL_TRANSFER)
     private val id = IntArray(1)
@@ -98,7 +99,7 @@ class AndroidGl : Gl {
     override fun beginFrame(width: Int, height: Int) {
         GL.glViewport(0, 0, width, height)
         GL.glEnable(GL.GL_DEPTH_TEST)
-        GL.glClearColor(0f, 0f, 0f, 0f)
+        GL.glClearColor(ground[0], ground[1], ground[2], ground[3])
         GL.glClear(GL.GL_COLOR_BUFFER_BIT or GL.GL_DEPTH_BUFFER_BIT)
     }
 

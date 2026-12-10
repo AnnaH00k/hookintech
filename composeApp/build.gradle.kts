@@ -8,7 +8,11 @@ plugins {
 kotlin {
     android {
         namespace = "tech.hookin.hookintech.app"
-        compileSdk = libs.versions.androidCompileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.androidCompileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.androidCompileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.androidMinSdk.get().toInt()
         androidResources { enable = true }
     }
@@ -34,4 +38,27 @@ kotlin {
             implementation(libs.androidx.activity.compose)
         }
     }
+}
+
+// The app shows the website's pictures and videos. Those that it does not use stay out.
+val collectResources = tasks.register<Sync>("collectResources") {
+    into(layout.buildDirectory.dir("collectedResources"))
+    from("../web/src/jsMain/resources") {
+        include(
+            "images/HookInTechImageWithoutText.png",
+            "images/lab/**",
+            "images/points/**",
+            "images/vr/hall.webp",
+            "videos/*.mp4",
+            "videos/*.webp",
+        )
+        into("files")
+    }
+    from("src/commonMain/pictures") { into("files/images") }
+    from("src/commonMain/fonts") { into("font") }
+}
+
+compose.resources {
+    packageOfResClass = "tech.hookin.hookintech.app.resources"
+    customDirectory("commonMain", layout.dir(collectResources.map { it.destinationDir }))
 }

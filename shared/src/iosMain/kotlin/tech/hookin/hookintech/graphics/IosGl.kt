@@ -20,7 +20,8 @@ import kotlinx.cinterop.usePinned
 import kotlinx.cinterop.value
 import platform.gles3.*
 
-class IosGl : Gl {
+/** Every frame starts with the color [ground]: red, green, blue and opacity. */
+class IosGl(private val ground: FloatArray = FloatArray(4)) : Gl {
     override fun createProgram(vertexShader: String, fragmentShader: String, attributes: List<String>): Int {
         val program = glCreateProgram()
         val shaders = listOf(compile(GL_VERTEX_SHADER, vertexShader), compile(GL_FRAGMENT_SHADER, fragmentShader))
@@ -134,7 +135,7 @@ class IosGl : Gl {
     override fun beginFrame(width: Int, height: Int) {
         glViewport(0, 0, width, height)
         glEnable(GL_DEPTH_TEST.convert())
-        glClearColor(0f, 0f, 0f, 0f)
+        glClearColor(ground[0], ground[1], ground[2], ground[3])
         glClear((GL_COLOR_BUFFER_BIT or GL_DEPTH_BUFFER_BIT).convert())
     }
 

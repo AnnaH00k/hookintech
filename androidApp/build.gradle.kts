@@ -5,7 +5,11 @@ plugins {
 
 android {
     namespace = "tech.hookin.hookintech"
-    compileSdk = libs.versions.androidCompileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.androidCompileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.androidCompileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "tech.hookin.hookintech"

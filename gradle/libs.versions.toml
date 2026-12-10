@@ -7,6 +7,7 @@ navigation = "2.10.0"
 activity = "1.13.0"
 media3 = "1.11.1"
 androidCompileSdk = "37"
+androidCompileSdkMinor = "1"
 androidMinSdk = "26"
 tailwind = "3.4.17"
 
