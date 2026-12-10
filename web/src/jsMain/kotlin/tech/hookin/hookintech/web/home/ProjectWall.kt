@@ -26,10 +26,13 @@ import tech.hookin.hookintech.content.Icon
 import tech.hookin.hookintech.content.Project
 import tech.hookin.hookintech.content.Projects
 import tech.hookin.hookintech.content.Sections
+import tech.hookin.hookintech.web.isPrerendering
 import tech.hookin.hookintech.web.prefersStillness
 import tech.hookin.hookintech.web.scene.Cleanup
 import tech.hookin.hookintech.web.showAtOnce
 import tech.hookin.hookintech.web.ui.IconView
+import tech.hookin.hookintech.web.ui.LinkTo
+import tech.hookin.hookintech.web.ui.Noscript
 import tech.hookin.hookintech.web.ui.aria
 import tech.hookin.hookintech.web.ui.css
 
@@ -75,6 +78,12 @@ fun ProjectWall() {
             }) { IconView(if (isPaused) Icon.Play else Icon.Pause, 22) }
         }
         Tiles(moves, isRunning) { project, tile -> opened = Opened(project, tile) }
+        // Without JavaScript the large views do not open, so their links stand here.
+        if (isPrerendering) Noscript {
+            Ul({ css("px-6 pb-8 text-center text-moss") }) {
+                for (link in Projects.all.flatMap { it.links }) Li { LinkTo(link.target, "") { Text(link.label) } }
+            }
+        }
         opened?.let {
             ProjectDialog(it.project, it.tile) {
                 if (window.location.hash == "#${it.project.id}") {

@@ -15,6 +15,7 @@ object Company {
     val name = nameParts.joinToString("") { it.text }
 
     const val TAGLINE = "Where ideas take root and grow into apps, websites and virtual worlds."
+    const val DESCRIPTION = "$TAGLINE Meet Azubiothek, Challengor and the four developers behind them."
     const val EMAIL = "hookintech@gmail.com"
     const val ADDRESS = "https://hookintech.com"
 }

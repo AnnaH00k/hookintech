@@ -18,4 +18,4 @@ fun matches(query: String): Boolean = window.matchMedia(query).matches
 val prefersStillness get() = matches("(prefers-reduced-motion: reduce)")
 
 /** The build opens every page once, to save it as finished HTML. */
-val isPrerendering: Boolean get() = window.asDynamic().isPrerendering == true
+val isPrerendering = window.location.search == "?prerender"

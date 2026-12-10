@@ -1,5 +1,7 @@
 // Builds styles.css: Tailwind with the classes that the Kotlin files use, and our own styles.
 ;(function () {
+  // Tests have no styles.
+  if (!config.entry) return;
   const path = require("path");
   const MiniCssExtractPlugin = require("mini-css-extract-plugin");
   const web = path.resolve(__dirname, "../../../../web");

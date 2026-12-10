@@ -10,6 +10,9 @@ kotlin {
             commonWebpackConfig {
                 outputFileName = "web.js"
             }
+            testTask {
+                useKarma { useChromeHeadless() }
+            }
         }
         binaries.executable()
         compilerOptions {
@@ -29,6 +32,7 @@ kotlin {
             implementation(devNpm("mini-css-extract-plugin", "2.9.2"))
             implementation(devNpm("autoprefixer", "10.4.21"))
             implementation(devNpm("cssnano", "7.0.7"))
+            implementation(devNpm("terser-webpack-plugin", "5.3.14"))
         }
         jsTest.dependencies {
             implementation(libs.kotlin.test)
@@ -39,4 +43,10 @@ kotlin {
 // The styles contain the Tailwind classes that the Kotlin files name.
 tasks.matching { it.name.endsWith("Webpack") }.configureEach {
     inputs.files(fileTree("src/jsMain") { include("**/*.kt", "styles/**") }, "tailwind.config.js")
+}
+
+// Notes for debuggers, which would make the script larger.
+composeCompiler {
+    includeSourceInformation = false
+    includeTraceMarkers = false
 }

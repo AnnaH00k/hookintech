@@ -11,6 +11,7 @@ import org.w3c.dom.Element
 import org.w3c.dom.HTMLElement
 import kotlinx.browser.document
 import tech.hookin.hookintech.content.Icon
+import tech.hookin.hookintech.content.LineIcon
 import tech.hookin.hookintech.content.Picture
 import tech.hookin.hookintech.web.asset
 
@@ -75,6 +76,18 @@ fun IconView(icon: Icon, size: Int, classes: String = "") =
         SvgPath(icon.path)
     }
 
+@Composable
+fun LineIconView(icon: LineIcon, classes: String) = Svg(classes, "0 0 ${LineIcon.SIZE} ${LineIcon.SIZE}", {
+    attr("fill", "none")
+    attr("stroke", "currentColor")
+    attr("stroke-width", "${LineIcon.WIDTH}")
+    attr("stroke-linecap", "round")
+    attr("stroke-linejoin", "round")
+    hideFromReaders()
+}) {
+    SvgPath(icon.path)
+}
+
 /** A picture of the site. It loads once it comes near, unless it [isUrgent]. */
 @Composable
 fun PictureView(picture: Picture, width: Int, height: Int, classes: String, isUrgent: Boolean = false) =
@@ -101,6 +114,9 @@ fun Dt(attrs: Attributes = {}, content: Inside) = TagElement<HTMLElement>("dt", 
 
 @Composable
 fun Dd(attrs: Attributes = {}, content: Inside) = TagElement<HTMLElement>("dd", attrs, content)
+
+@Composable
+fun Noscript(content: Inside) = TagElement<HTMLElement>("noscript", {}, content)
 
 fun HTMLElement.showModal() {
     if (asDynamic().open != true) asDynamic().showModal()

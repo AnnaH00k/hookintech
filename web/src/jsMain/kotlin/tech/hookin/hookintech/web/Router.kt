@@ -6,7 +6,6 @@ import androidx.compose.runtime.setValue
 import kotlinx.browser.document
 import kotlinx.browser.window
 import org.w3c.dom.HTMLElement
-import tech.hookin.hookintech.content.Company
 import tech.hookin.hookintech.content.Page
 import tech.hookin.hookintech.content.Target
 
@@ -35,17 +34,6 @@ object Router {
         window.history.pushState(null, "", address)
         page = Page.ofPath(currentPath())
         if (target is Target.To) window.scrollTo(0.0, 0.0)
-    }
-
-    /** Names the window after the page. */
-    fun showTitle() {
-        document.title = titleOf(page)
-    }
-
-    fun titleOf(page: Page?): String = when (page) {
-        null -> "Page not found – ${Company.name}"
-        Page.Home -> "${Company.name} – ${page.title}"
-        else -> "${page.title} – ${Company.name}"
     }
 
     /** Brings the part of the page that the address names into view, if there is one. */

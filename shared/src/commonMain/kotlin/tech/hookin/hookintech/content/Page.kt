@@ -4,20 +4,44 @@ package tech.hookin.hookintech.content
 enum class Page(
     val path: String,
     val title: String,
+    /** What search engines show below the title. */
+    val description: String,
     /** Other pages exist, but are not in the overview. */
     val isListed: Boolean = true,
 ) {
-    Home("", "apps, websites and virtual worlds"),
-    DataSecurity("datasecurity", "Datasecurity"),
-    Hookbook("hookbook", "Hookbook"),
-    HookedOnLife("hooked0nlife", "Hooked0nLife"),
-    HookedOnPolitics("hooked0npolitics", "Hooked0nPolitics"),
-    Ideas("ideas", "Meine Ideen"),
-    PageOverview("pageOverview", "All pages"),
-    Studies("studys", "Path to Innovation"),
-    WorldChange("worldChange", "World Change"),
-    FabApp("fabapp", "FABapp", isListed = false),
-    ExternalProjects("externalProjects", "External Projects", isListed = false);
+    Home("", "apps, websites and virtual worlds", Company.DESCRIPTION),
+    DataSecurity("datasecurity", "Datasecurity", "How ${Company.name} handles personal information."),
+    Hookbook(
+        "hookbook",
+        "Hookbook",
+        "HookBook: your creative sanctuary for crafting compelling narratives.",
+    ),
+    HookedOnLife(
+        "hooked0nlife",
+        "Hooked0nLife",
+        "A vision of sustainable, accessible and affordable living for all, especially as we age.",
+    ),
+    HookedOnPolitics("hooked0npolitics", "Hooked0nPolitics", "${PoliticsContent.INTRO}."),
+    Ideas("ideas", "Meine Ideen", "Ideen für Apps, Webseiten, Videos und Geschichten von ${Company.name}."),
+    PageOverview("pageOverview", "All pages", "Every page of ${Company.name} in one list."),
+    Studies("studys", "Path to Innovation", "Study programs that help to change the world, and where to find them."),
+    WorldChange(
+        "worldChange",
+        "World Change",
+        "Making a positive impact through technology and innovation, from knowledge to oceans and space.",
+    ),
+    FabApp(
+        "fabapp",
+        "FABapp",
+        "Die Lern App für alle Fachangestellten für Bäderbetriebe.",
+        isListed = false,
+    ),
+    ExternalProjects(
+        "externalProjects",
+        "External Projects",
+        "Projects of ${Company.name} with a website of their own.",
+        isListed = false,
+    );
 
     /** Its name in the page overview. */
     val listName get() = path.ifEmpty { "home" }
