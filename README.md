@@ -1,4 +1,4 @@
-<img src="https://www.hookin.tech/images/HookInTechImage.png" alt="HookinTech Banner" width="400"/>
+<img src="https://www.hookin.tech/images/HookInTechImage.png" alt="HookInTech Banner" width="400"/>
 
 > Welcome to my journey in the Tech industry.
 
@@ -12,9 +12,9 @@
 
 ---
 
-## 🌟 About HookinTech
+## 🌟 About HookInTech
 
-HookinTech is my **personal landing page and blog** that highlights my journey in tech, shares insights, and features stories that inspire change.
+HookInTech is my **personal landing page and blog** that highlights my journey in tech, shares insights, and features stories that inspire change.
 
 🔗 **Live:** [https://www.hookin.tech](https://www.hookin.tech/)  
 📖 **Blog Posts:** [https://www.hookin.tech/blogPosts](https://www.hookin.tech/blogPosts)  
@@ -48,7 +48,7 @@ npm run dev
 
 ## 📁 Project Overview
 
-HookinTech is built with a modular architecture that separates concerns effectively:
+HookInTech is built with a modular architecture that separates concerns effectively:
 
 - **📱 App Directory**: Contains all Next.js pages, API routes, and app-specific components
 - **🧩 Components**: Reusable UI components used across the application
@@ -98,11 +98,11 @@ The diagram will always reflect your current project structure, ensuring your do
 
 ## 🏗️ Project Structure
 
-The following diagram shows the architecture and structure of the HookinTech project:
+The following diagram shows the architecture and structure of the HookInTech project:
 
 ```mermaid
 graph TD
-    A["🏠 HookinTech Project"] --> B["📱 App Directory"]
+    A["🏠 HookInTech Project"] --> B["📱 App Directory"]
     A --> C["🧩 Components"]
     A --> D["📊 Data"]
     A --> E["🔧 Utils"]

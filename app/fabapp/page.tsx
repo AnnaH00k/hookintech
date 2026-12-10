@@ -17,7 +17,7 @@ export default function FABapp() {
           <p className=" p-2 rounded-full"> Datenschutz </p>
         </div>
         <Link
-          href={""}
+          href="https://play.google.com/store/apps/details?id=tech.hookin.fabapp"
           className="bg-fabMainBlue text-fabMainBeige py-2 px-4 rounded-lg"
         >
           
@@ -85,7 +85,7 @@ export default function FABapp() {
         </div>
         <p className="font-light text">Gibt es noch Fragen? ich helfe ihnen gerne weiter!</p>
         <Link
-          href={""}
+          href="mailto:hookintech@gmail.com"
           className="bg-fabMainBlue text-fabMainBeige py-2 px-4 rounded-lg"
         >
           Kontakt 

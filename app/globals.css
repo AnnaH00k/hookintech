@@ -1,3 +1,5 @@
+@import "./styles/vines.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,7 +14,7 @@
   -ms-hyphens: auto;
 }
 
-@import "./styles/vines.css";
+
 
 :root {
   --foreground-rgb: 0, 0, 0;
@@ -164,4 +166,216 @@ body {
 
 .animate-float {
   animation: float 6s ease-in-out infinite;
+}
+
+/* The shimmer: a soft band of light glides across, then rests */
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  65%,
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes shimmer-content {
+  from {
+    transform: translateX(100%);
+  }
+  65%,
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.shimmer-band {
+  transform: translateX(-100%);
+  mask-image: linear-gradient(105deg, transparent 15%, rgb(0 0 0 / 0.8) 50%, transparent 85%);
+  animation: shimmer 7s linear infinite;
+}
+
+.shimmer-content {
+  transform: translateX(100%);
+  animation: shimmer-content 7s linear infinite;
+}
+
+/* The tree that grows into a circuit board */
+.tree-circuit {
+  mask-image: linear-gradient(to bottom, black 80%, transparent);
+}
+
+.tree-traces {
+  transform: translate(var(--drift, 0, 0));
+  transition: transform 0.8s ease-out;
+}
+
+.tree-growing .tree-body {
+  mask-image: linear-gradient(to top, black 40%, transparent 60%);
+  mask-size: 100% 300%;
+  animation: tree-rise 1.3s ease-in-out both;
+}
+
+@keyframes tree-rise {
+  from {
+    mask-position: 0 0;
+  }
+  to {
+    mask-position: 0 100%;
+  }
+}
+
+.tree-growing .tree-trace {
+  stroke-dasharray: 100;
+  animation: tree-trace 1.8s 0.9s ease-out both;
+}
+
+@keyframes tree-trace {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+
+.tree-growing .tree-pad {
+  animation: tree-pad 0.5s 2s both;
+}
+
+@keyframes tree-pad {
+  from {
+    opacity: 0;
+  }
+}
+
+.trace-line {
+  position: relative;
+  height: 1px;
+  overflow: hidden;
+  background: #2f3d1c;
+}
+
+.trace-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent 15%, #90ee90, transparent 85%);
+  transform: translateX(-100%);
+  animation: shimmer 7s linear infinite;
+}
+
+/* The shimmer runs along a card's bottom edge */
+.trace-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.trace-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #90ee90, transparent);
+  transform: translateX(-100%);
+}
+
+.trace-card:hover::after,
+.trace-card:focus-visible::after {
+  animation: shimmer 2.5s linear infinite;
+}
+
+/* Home page: the flat circuit gives way once the 3D space has loaded */
+.hero-ground {
+  background: linear-gradient(to bottom, #0a1109 85%, transparent);
+}
+
+[data-space="live"] .hero-ground {
+  background: none;
+}
+
+[data-space="live"] :is(.flat-circuit, .tree-circuit) {
+  display: none;
+}
+
+/* The 3D tree usually loads sooner than this, so the flat one does not flash */
+.tree-circuit {
+  animation: tree-pad 0.5s 1.2s both;
+}
+
+/* The projects: a row to scroll sideways, or cards that glide. Four of at least a third of the
+   window each, so one is always free to come in again (see Carousel) */
+.carousel {
+  display: flex;
+  gap: clamp(1rem, 2vw, 3rem);
+  padding: 1.5rem 1rem 1rem;
+  overflow-x: auto;
+}
+
+.carousel > li {
+  flex: none;
+  width: max(34vw, min(20rem, 82vw));
+}
+
+.carousel[data-moves] {
+  overflow: clip;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.carousel[data-moves] > li {
+  will-change: transform;
+}
+
+/* A glow in the background's color, in which the flying cubes vanish. It lies behind the texts around it too */
+.orb {
+  position: relative;
+}
+
+.orb::before {
+  content: "";
+  position: absolute;
+  inset: var(--orb-top, 0) 0 0;
+  z-index: -1;
+  border-radius: 2rem;
+  background: #0a1109;
+  box-shadow: 0 0 2.5rem 1.75rem #0a1109;
+  pointer-events: none;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Scroll entrance, driven by --enter (0 to 1) from ScrollStage */
+.rise-in {
+  --away: calc(1 - var(--enter, 1));
+  transform: perspective(1400px) translateY(calc(var(--away) * 80px))
+    rotateX(calc(var(--away) * 18deg));
+}
+
+/* Stat bars of the character select light up one pad after the other */
+.stat-pad {
+  animation: stat-pad 0.3s both;
+}
+
+@keyframes stat-pad {
+  from {
+    background: #2f3d1c;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-band,
+  .shimmer-content,
+  .tree-circuit,
+  .tree-growing .tree-body,
+  .tree-growing .tree-trace,
+  .tree-growing .tree-pad,
+  .trace-line::after,
+  .trace-card::after,
+  .stat-pad {
+    animation: none !important;
+  }
+
+  .tree-growing .tree-body {
+    mask-image: none;
+  }
 }

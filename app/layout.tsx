@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
+import { COMPANY } from "@/data/company";
 import ClientLayout from "./components/clientLayout";
 import ConsentBanner from "./components/consentBanner";
 import '../public/fonts.css';
 
 
 const inter = Inter({ subsets: ["latin"] });
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-display",
+});
 
 export const metadata: Metadata = {
-  title: "HookInTech",
-  description: "Welcome to a safe space for tech enthusiasts, developers, and creators. On this platform, I showcase my projects, share my experiences, and provide resources to help you grow.",
+  title: `${COMPANY.name} – apps, websites and virtual worlds`,
+  description: `${COMPANY.tagline} Meet Azubiothek, Challengor and the four developers behind them.`,
 };
 
 export default function RootLayout({
@@ -39,7 +44,7 @@ export default function RootLayout({
      crossOrigin="anonymous"></script>
       </head>
 
-      <body className={inter.className}>
+      <body className={`${inter.className} ${display.variable}`}>
         <ConsentBanner />
         <ClientLayout>{children}</ClientLayout>
       </body>

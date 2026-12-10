@@ -1,6 +1,5 @@
 "use client";
 import { usePathname } from "next/navigation";
-import Footer from "./footer";
 import LifeHeader from "./headers/lifeHeader";
 import PoliticsHeader from "./headers/politicsheader";
 import StudyHeader from "./headers/studyHeader";
@@ -18,9 +17,6 @@ export default function ClientLayout({
   const hideHeaderFooterForSwimmingCourses = pathname.includes("swimmingCourses");
   const hideHeaderFooterForfabapp = pathname.includes("fabapp");
 
-
-
-
   return (
     <div className="">
       {!hideHeaderFooterForHookBook && !hideHeaderFooterForPolitics && !hideHeaderFooter && !hideHeaderFooterForSwimmingCourses && !hideHeaderFooterForfabapp && <Header />}
@@ -29,7 +25,6 @@ export default function ClientLayout({
       {hideHeaderFooter && <LifeHeader />}
 
       {children}
-      {pathname === "/" && <Footer />}
     </div>
   );
 }

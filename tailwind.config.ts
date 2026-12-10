@@ -16,7 +16,18 @@ const config: Config = {
         greeny: "#7C9838",
         fabMainBlue: "#141C3C",
         fabMainBeige: "#D1D3CA",
+        bark: "#8E967E",
+        cream: "#D7E0C5",
+        moss: "#B5BFA0",
+        spring: "#A9C25F",
+        shimmer: "#90EE90",
+        panel: "#141D0D",
+        edge: "#2F3D1C",
 
+      },
+
+      fontFamily: {
+        display: ["var(--font-display)", "sans-serif"],
       },
 
       boxShadow: {

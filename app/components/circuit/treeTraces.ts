@@ -1,0 +1,30 @@
+/** Traces from the branch tips and the trunk, in the tree's coordinates. They leave the window on every side. */
+export const TREE_TRACES = [
+  // Top
+  "M429 45 V-600",
+  "M281 45 V0 L231 -50 H-150 L-260 60 H-700 L-760 0 H-1800",
+  "M577 55 V0 L627 -50 H1000 L1110 60 H1560 L1620 0 H2700",
+  "M668 140 V70 L708 30 H960",
+  // Left
+  "M85 236 H-60 L-130 166 H-420 L-500 246 H-1800",
+  "M85 242 H-130 L-204 316 H-360",
+  "M85 383 H-90 L-160 453 H-600 L-660 393 H-1800",
+  "M85 388 H-20 L-112 480 H-300",
+  // Right
+  "M775 252 H930 L1000 182 H1290 L1370 262 H2700",
+  "M775 254 H1000 L1074 328 H1230",
+  "M790 392 H960 L1030 462 H1470 L1530 402 H2700",
+  "M790 396 H890 L974 480 H1170",
+  // Roots: they bend down only beside the text
+  "M176 480 V515 L156 535 H-200 L-420 755 V1800",
+  "M680 475 V515 L700 535 H1070 L1290 755 V1800",
+  "M408 480 V540 L388 560 H-130 L-330 760 V1800",
+  "M450 480 V540 L470 560 H1000 L1200 760 V1800",
+];
+export const TREE_PADS = [
+  [960, 30],
+  [-360, 316],
+  [-300, 480],
+  [1230, 328],
+  [1170, 480],
+];

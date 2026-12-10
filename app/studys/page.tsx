@@ -91,6 +91,10 @@ const RoadmapNode = ({
       return map[char] || char;
     });
 
+  // Only computer science has a page so far.
+  const hasPage = slug === "informatik";
+  const Box = hasPage ? Link : "div";
+
   return (
     <div
       className={`relative flex  ${
@@ -101,8 +105,8 @@ const RoadmapNode = ({
         className={`absolute top-1/2 w-8 h-[2px] bg-[#2A3828] 
         ${index % 2 === 0 ? "right-0" : "left-0"}`}
       />
-      <Link
-        href={`/studys/${slug}`}
+      <Box
+        {...({ href: hasPage ? `/studys/${slug}` : undefined } as { href: string })}
         className="w-[400px] bg-[#151C14] border border-[#2A3828]/30 rounded-lg p-6
           shadow-[0_4px_12px_rgba(15,25,12,0.5)]
           hover:shadow-[0_6px_16px_rgba(15,25,12,0.6)]
@@ -129,7 +133,7 @@ const RoadmapNode = ({
             {universities.join(" • ")}
           </p>
         </div>
-      </Link>
+      </Box>
     </div>
   );
 };

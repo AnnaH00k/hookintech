@@ -1,6 +1,6 @@
 # Scripts Directory
 
-This directory contains utility scripts for the HookinTech project.
+This directory contains utility scripts for the HookInTech project.
 
 ## UML Generator (`generateUML.js`)
 

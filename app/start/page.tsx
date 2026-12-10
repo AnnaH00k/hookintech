@@ -2,89 +2,36 @@
 
 import { Alien, Globe } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
+import Card, { CardTitle } from "../components/Card";
+import SectionLink from "../components/SectionLink";
+import PageShell from "../components/PageShell";
 
-const MAIN_NAVIGATION_ITEMS = [
+const PAGES = [
   { href: "/selfEmployment", title: "Self Employment" },
   { href: "/openSource", title: "Open Source" },
   { href: "/externalProjects", title: "External Projects" },
-
   {
     href: "https://analytics.google.com/analytics/web/?authuser=0#/p451197916/reports/intelligenthome",
     title: "Website Statistics",
   },
   { href: "/unrealisticPlans", title: "Unrealistic Plans" },
-
 ] as const;
 
 const VINE_COUNT = 22;
 
-const NavigationButton = ({
-  href,
-  children,
-}: {
-  href: string;
-  children: React.ReactNode;
-}) => (
-  <Link
-    href={href}
-    className="flex flex-col rounded-lg max-w-[400px] min-h-[50px] sm:w-[40vw] w-[80vw] 
-      text-center items-center justify-center 
-      bg-[#151C14] border border-[#2A3828]/30
-      shadow-[0_4px_12px_rgba(15,25,12,0.5)]
-      hover:shadow-[0_6px_16px_rgba(15,25,12,0.6)]
-      hover:border-[#2A3828]/50
-      sm:hover:bg-[#1A2310] sm:hover:scale-102 
-      transition-all duration-300 p-4"
-  >
-    <h2 className="text-lg text-[#A0A2A0] font-bold">{children}</h2>
-  </Link>
-);
-
-const ProjectButton = ({
-  href,
-  children,
-}: {
-  href: string;
-  children: React.ReactNode;
-}) => (
-  <Link
-    href={href}
-    target="_blank"
-    className="flex flex-col rounded-lg max-w-[400px] min-h-[50px] sm:w-[40vw] w-[80vw] 
-      text-center items-center justify-center gap-2 
-      bg-[#151C14] border border-[#2A3828]/30
-      shadow-[0_4px_12px_rgba(15,25,12,0.5)]
-      hover:shadow-[0_6px_16px_rgba(15,25,12,0.6)]
-      hover:border-[#2A3828]/50
-      sm:hover:bg-[#1A2310] sm:hover:scale-102 
-      transition-all duration-300 p-4"
-  >
-    <h2 className="text-lg text-[#A0A2A0] font-bold">{children}</h2>
-  </Link>
-);
+const ROUND_LINK =
+  "rounded-full border border-edge bg-panel p-4 text-cream transition-colors hover:border-greeny hover:bg-lighterBackground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream";
 
 const VineBackground = () => (
-  <div className="fixed inset-0 z-0">
-    {[...Array(VINE_COUNT)].map((_, i) => (
-      <div key={i + 1} className={`vine vine-${i + 1}`} />
+  <div aria-hidden className="fixed inset-0 -z-10">
+    {Array.from({ length: VINE_COUNT }, (_, i) => (
+      <div key={i} className={`vine vine-${i + 1}`} />
     ))}
   </div>
 );
 
-export default function Home() {
-  const [fullscreenEmbed, setFullscreenEmbed] = useState<string | null>(null);
-
-  const openFullscreen = (embedSrc: string) => {
-    console.log("Fullscreen opened for:", embedSrc); // Debugging statement
-    setFullscreenEmbed(embedSrc);
-  };
-
-  const closeFullscreen = () => {
-    console.log("Closing fullscreen"); // Debugging statement
-    setFullscreenEmbed(null);
-  };
-
+export default function Start() {
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       const mouseX = e.clientX;
@@ -144,33 +91,27 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="flex w-full min-h-screen relative overflow-hidden  bg-[#0A1109]">
+    <PageShell title="2025">
       <VineBackground />
-
-      <main className="flex flex-col items-center justify-center sm:py-20 bg-[#0A1109]/50 min-h-[100vh] w-full pt-[10vh]    relative z-10">
-        <header className="flex w-full  items-center justify-around pt-[7vh] top-5 absolute">
-          <Link
-            href="/pageOverview"
-            className="text-lg text-[#A0A2A0] bg-background rounded-full hover:scale-110 p-4"
-          >
-            <Globe size={32} />
-          </Link>
-          <h1 className="text-4xl   text-center text-[#A0A2A0] font-bold">
-            2025
-          </h1>
-          <Link href="/portfolio" className="text-lg bg-background rounded-full text-[#A0A2A0] hover:scale-110 p-4">
-            <Alien size={32} />
-          </Link>
-        </header>
-
-        <nav className="flex flex-col items-center justify-center min-h-[90vh] gap-4 w-full">
-          {MAIN_NAVIGATION_ITEMS.map(({ href, title }) => (
-            <NavigationButton key={href} href={href}>
-              {title}
-            </NavigationButton>
+      <div className="mb-8 flex gap-3">
+        <Link href="/pageOverview" aria-label="All pages" className={ROUND_LINK}>
+          <Globe size={32} />
+        </Link>
+        <SectionLink id="team" aria-label="Team" className={ROUND_LINK}>
+          <Alien size={32} />
+        </SectionLink>
+      </div>
+      <nav aria-label="Start">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {PAGES.map(({ href, title }) => (
+            <li key={href}>
+              <Card href={href}>
+                <CardTitle>{title}</CardTitle>
+              </Card>
+            </li>
           ))}
-        </nav>
-      </main>
-    </div>
+        </ul>
+      </nav>
+    </PageShell>
   );
 }

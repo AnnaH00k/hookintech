@@ -1,45 +1,55 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
-import { House, Briefcase, Rocket, Person } from "@phosphor-icons/react/dist/ssr";
+import { usePathname } from "next/navigation";
+import { COMPANY } from "@/data/company";
+import SectionLink from "../SectionLink";
+
+const PAGES = [
+  { href: "/worldChange", title: "World Change" },
+  { href: "/blogPosts", title: "Blog" },
+];
+
+const LINK =
+  "whitespace-nowrap rounded px-1.5 py-3 text-[0.8125rem] font-medium text-moss transition-colors hover:text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-cream aria-[current]:text-spring sm:px-2 sm:text-base";
 
 export default function Header() {
-  return (
-    <header className="fixed top-0 left-0 right-0 z-50 w-full bg-gradient-to-b from-[#192210]/80 to-background/20 backdrop-blur-md border-2 border-[#2a3328]/20">
-      <div className=" mx-auto px-2 ">
-        <div className="flex items-center justify-between">
-          <Link
-            href="/"
-            className="flex items-center gap-3 group transition-all duration-300"
-          >
-            <div className="relative h-[60px] w-20">
-              <Image
-                src="/images/HookInTechImageWithoutText.png"
-                alt="hook in tech logo"
-                fill
-                className="object-contain group-hover:scale-105 transition-transform duration-300"
-                priority
-              />
-            </div>
-          </Link>
+  const pathname = usePathname();
 
-          {/* Navigation Links */}
-          <nav className=" hidden items-center gap-2">
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 bg-background/80 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-3 sm:px-6">
+        <Link href="/" className="relative h-11 w-14 shrink-0 sm:w-20">
+          <Image
+            src="/images/HookInTechImageWithoutText.png"
+            alt={`${COMPANY.name} home`}
+            fill
+            sizes="80px"
+            className="object-contain"
+            priority
+          />
+        </Link>
+        <nav aria-label="Main" className="flex gap-1 sm:gap-4">
+          <SectionLink id="projects" className={LINK}>
+            Projects
+          </SectionLink>
+          <SectionLink id="team" className={LINK}>
+            Team
+          </SectionLink>
+          {PAGES.map(({ href, title }) => (
             <Link
-              href="/portfolio"
-              className="group flex items-center gap-2 text-[#8E967E] hover:text-[#D7E0C5] transition-all duration-300"
+              key={href}
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+              className={LINK}
             >
-              <Person
-                size={24}
-                weight="fill"
-                className="group-hover:scale-110 transition-transform duration-300"
-              />
-              <span className="hidden sm:inline text-lg font-medium">
-                Portfolio
-              </span>
+              {title}
             </Link>
-          </nav>
-        </div>
+          ))}
+        </nav>
       </div>
+      <div aria-hidden className="h-px bg-edge" />
     </header>
   );
 }

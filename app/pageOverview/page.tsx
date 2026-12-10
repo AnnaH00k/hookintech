@@ -1,85 +1,38 @@
-// app/pageOverview/page.tsx
-import Link from 'next/link';
-import getAllPageLinks from '../../lib/getPageLinks';
+import Link from "next/link";
+import getPageTree, { type PageNode } from "@/lib/getPageLinks";
+import PageShell from "../components/PageShell";
 
-// Function to recursively organize links into a nested structure
-const organizeLinks = (links: string[]) => {
-  const groups: { [key: string]: any } = {};
-
-  links.forEach((link) => {
-    const parts = link.split('/').filter(Boolean);
-    let currentLevel = groups;
-
-    parts.forEach((part, index) => {
-      if (!currentLevel[part]) {
-        currentLevel[part] = index === parts.length - 1 ? [] : {};
-      }
-      currentLevel = currentLevel[part];
-    });
-
-    if (Array.isArray(currentLevel)) {
-      currentLevel.push(link);
-    }
-  });
-
-  return groups;
-};
-
-// Use the return type of getAllPageLinks
-export default function PageOverview() {
-  const { count, groups } = getAllPageLinks();
-  const allLinks = Object.values(groups).flat();
-  const organizedLinks = organizeLinks(allLinks);
-
-  // Render links recursively with connectors
-  const renderLinks = (linkStructure: any, parentPath = "") => {
-    return Object.keys(linkStructure).map((key) => {
-      const value = linkStructure[key];
-      const fullPath = `${parentPath}/${key}`.replace(/^\/+/, ""); // Entfernt doppelten Slash
-  
-      return (
-        <div key={key} className="mb-6 relative">
-          <h3 className="text-lg text-[#A0A2A0] font-semibold flex items-center">
-            {Array.isArray(value) && value.length > 0 ? <span className="mr-2">🔽</span> : "📁"}
-            <Link href={`/${fullPath}`} className="hover:underline">
-              {key}
+function Branch({ nodes }: { nodes: PageNode[] }) {
+  return (
+    <ul className="space-y-1 border-l-2 border-edge pl-5">
+      {nodes.map(({ name, href, children }) => (
+        <li key={name} className="break-words">
+          {href ? (
+            <Link
+              href={href}
+              className="inline-block py-1.5 text-lg text-cream transition-colors hover:text-spring focus-visible:outline focus-visible:outline-2 focus-visible:outline-cream"
+            >
+              {name}
             </Link>
-          </h3>
-          {Array.isArray(value) ? (
-            <div className="flex flex-col ml-4">
-              {value.map((link) => (
-                <Link key={link} href={link} className="bg-secondary p-2 rounded-md shadow-lg transition-transform hover:shadow-text shadow-md mb-2">
-                  <p className="text-text hyphens-auto">{link}</p>
-                </Link>
-              ))}
-            </div>
           ) : (
-            <div className="ml-4">{renderLinks(value, fullPath)}</div>
+            <span className="inline-block py-1.5 text-lg text-bark">{name}</span>
           )}
-          {/* Linien zeichnen */}
-          <div className="absolute left-0 top-6 h-full w-px bg-[#A0A2A0]"></div>
-        </div>
-      );
-    });
-  };
-  
+          {children.length > 0 && <Branch nodes={children} />}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function PageOverview() {
+  const { count, pages } = getPageTree();
 
   return (
-    <div className="w-full h-auto">
-      <main className="flex  flex-col items-center justify-between py-10 pb-[10vh] bg-[#0A1109] w-full h-auto">
-        <div className="flex flex-col justify-center h-auto items-center w-full mt-[5vh]">
-          <h1 className="text-4xl text-center w-[90vw] text-[#A0A2A0] font-bold">
-            Overview of all {count} Pages
-          </h1>
-          <h2 className="text-2xl text-center w-[90vw] text-[#A0A2A0] font-light mt-2">
-            Here you can find all the pages I have created so far.
-          </h2>
-
-          <div className="w-[80vw] sm:w-[60vw] h-full">
-            {renderLinks(organizedLinks)}
-          </div>
-        </div>
-      </main>
-    </div>
+    <PageShell
+      title={`Overview of all ${count} Pages`}
+      intro="Here you can find all the pages we have created so far."
+    >
+      <Branch nodes={pages} />
+    </PageShell>
   );
 }

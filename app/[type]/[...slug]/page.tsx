@@ -1,13 +1,9 @@
-import {
-  getContentBySlug,
-  getContentTree,
-  ContentTree,
-} from "@/utils/contentUtils";
-import { MDXRemote } from "next-mdx-remote";
+import { getContentTree, ContentTree } from "@/utils/contentUtils";
 import remarkGfm from "remark-gfm";
 import { compileMDX } from "next-mdx-remote/rsc";
 import { readFile } from "fs/promises";
 import { join } from "path";
+import PageShell from "../../components/PageShell";
 
 interface PageProps {
   params: {
@@ -161,31 +157,19 @@ export default async function ContentPage({ params }: PageProps) {
   });
 
   return (
-    <div className="min-h-screen bg-[#0A1109] py-16">
-      <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-        <header className="mb-8">
-          <h1 className="text-4xl font-bold text-[#D7E0C5] mb-4">
-            {meta.title}
-          </h1>
-          {meta.description && (
-            <p className="text-xl text-[#8E967E] mb-4">{meta.description}</p>
-          )}
-          <div className="flex flex-wrap gap-2">
-            {meta.tags?.map((tag: string) => (
-              <span
-                key={tag}
-                className="px-3 py-1 bg-[#151C14] text-[#8E967E] rounded-full text-sm"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </header>
-
-        <div className="prose prose-invert prose-headings:text-[#D7E0C5] prose-p:text-[#8E967E] prose-a:text-[#7C9838] prose-strong:text-[#D7E0C5] prose-code:text-[#D7E0C5] max-w-none">
-          {mdxContent}
-        </div>
+    <PageShell title={meta.title} intro={meta.description}>
+      {meta.tags && meta.tags.length > 0 && (
+        <ul className="-mt-6 mb-12 flex flex-wrap gap-2">
+          {meta.tags.map((tag) => (
+            <li key={tag} className="rounded-full bg-lighterBackground px-3 py-1 text-sm text-moss">
+              {tag}
+            </li>
+          ))}
+        </ul>
+      )}
+      <article className="orb prose prose-lg prose-invert max-w-[70ch] break-words prose-headings:font-display prose-headings:text-cream prose-p:text-moss prose-a:text-spring prose-strong:text-cream prose-code:text-cream prose-li:text-moss">
+        {mdxContent}
       </article>
-    </div>
+    </PageShell>
   );
 }
