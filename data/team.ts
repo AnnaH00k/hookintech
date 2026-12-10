@@ -1,12 +1,12 @@
 export interface Stat {
   label: string;
-  /** 0 to 10 */
+  /** 0 to 10, or more to go past the end of the bar. */
   value: number;
 }
 
 export interface SpecialMove {
   name: string;
-  description: string;
+  description?: string;
 }
 
 export interface Developer {
@@ -19,9 +19,8 @@ export interface Developer {
   isDark?: boolean;
   /** Soft contrasts need smaller particles. */
   isFine?: boolean;
-  move?: SpecialMove;
-  stats?: Stat[];
-  skills?: string[];
+  move: SpecialMove;
+  stats: Stat[];
   /** Entries for the record below the character select. */
   record?: string[];
 }
@@ -33,7 +32,14 @@ export const TEAM: Developer[] = [
     role: "Lead Developer",
     line: "Builds apps, websites and virtual worlds. Fuelled by cheese and mate.",
     alt: "Portrait of Anna Höök made of particles",
-    skills: ["Kotlin Multiplatform", "React and Next.js", "Unreal Engine 5"],
+    move: {
+      name: "Sleeps Anywhere, Any Time",
+    },
+    stats: [
+      { label: "Power napping", value: 10 },
+      { label: "Cheese intake", value: 11 },
+      { label: "Waking up", value: 1 },
+    ],
   },
   {
     id: "maddox",
@@ -54,7 +60,7 @@ export const TEAM: Developer[] = [
     ],
     record: [
       "Gets the most steps in by walking in and out of doors.",
-      "Teaches the whole team without a word.",
+      "Will play cards with you.",
       "Faithful ghost companion. Never misses a late shift.",
     ],
   },

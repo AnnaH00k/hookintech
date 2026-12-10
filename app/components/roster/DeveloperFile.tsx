@@ -11,8 +11,7 @@ const Heading = ({ children }: { children: string }) => (
   <h4 className="mb-4 font-display text-2xl font-bold text-cream">{children}</h4>
 );
 
-/** Anna's tech stack. */
-function LeadFile() {
+function TechStack() {
   return (
     <>
       <Heading>Tech stack</Heading>
@@ -34,15 +33,13 @@ function LeadFile() {
 
 /** More about the chosen developer. */
 export default function DeveloperFile({ name, move, record }: Developer) {
-  if (!record) return <LeadFile />;
+  if (!record) return <TechStack />;
   return (
     <div className="grid gap-10 md:grid-cols-2 md:gap-16">
-      {move && (
-        <div>
-          <Heading>{move.name}</Heading>
-          <p className="max-w-[45ch] text-lg leading-relaxed text-moss">{move.description}</p>
-        </div>
-      )}
+      <div>
+        <Heading>{move.name}</Heading>
+        <p className="max-w-[45ch] text-lg leading-relaxed text-moss">{move.description}</p>
+      </div>
       <div>
         <Heading>{`${name} at work`}</Heading>
         <ul className="space-y-3 text-moss">
