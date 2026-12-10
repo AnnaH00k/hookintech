@@ -1,9 +1,7 @@
 "use client";
 
-import { ArrowUpRight, Pause, Play } from "@phosphor-icons/react/dist/ssr";
-import Link from "next/link";
+import { Pause, Play } from "@phosphor-icons/react/dist/ssr";
 import { useEffect, useRef, useState } from "react";
-import { PROJECT_LINKS } from "@/data/links";
 import { PROJECTS, type Showcase } from "@/data/showcases";
 import Carousel from "./Carousel";
 import ProjectDialog from "./ProjectDialog";
@@ -94,27 +92,11 @@ export default function ProjectWall() {
           </li>
         ))}
       </Carousel>
-      <ul className="orb mx-auto flex w-fit flex-wrap justify-center gap-x-6 sm:gap-x-10">
-        {PROJECT_LINKS.map(({ title, description, href }) => (
-          <li key={href}>
-            <Link
-              href={href}
-              target="_blank"
-              rel="noopener"
-              title={description}
-              className="flex min-h-11 items-center gap-1.5 text-sm font-semibold text-moss underline decoration-greeny decoration-1 underline-offset-8 transition-colors hover:text-shimmer hover:decoration-shimmer focus-visible:outline focus-visible:outline-2 focus-visible:outline-cream sm:text-base"
-            >
-              {title}
-              <ArrowUpRight size={16} aria-hidden />
-            </Link>
-          </li>
-        ))}
-      </ul>
       {/* Without JavaScript the large views do not open, so their links stand here. */}
       <noscript>
         <ul className="px-6 pb-8 text-center text-moss">
           {PROJECTS.flatMap(({ links }) => links).map(({ label, href }) => (
-            <li key={href}>
+            <li key={`${label} ${href}`}>
               <a href={href}>{label}</a>
             </li>
           ))}

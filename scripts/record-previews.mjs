@@ -1,5 +1,5 @@
 /**
- * Records the project websites as slow desktop scrolls for the previews on the site.
+ * Records the project websites as slow desktop scrolls, or as a click through their pages, for the previews on the site.
  *
  *   npm install --prefix <any folder> playwright ffmpeg-static
  *   node scripts/record-previews.mjs <that folder> [name ...]
@@ -24,12 +24,26 @@ const PIXELS_PER_SECOND = 210;
 const MAX_SECONDS = 40;
 const REST_SECONDS = 1.5;
 
-/** `seconds` is for sites that fit on one screen: a clip of their animation. */
+const counter = (n) => `button:has-text("Einfahrend") >> nth=${n}`;
+const counterOut = (n) => `button:has-text("Ausfahrend") >> nth=${n}`;
+const BACK = 'a[href$="/CountingSite"]';
+
+/**
+ * A site scrolls from top to bottom, unless it has `clicks`: elements a drawn mouse pointer clicks
+ * on, one after the other. Links lead to the next page of the clip.
+ */
 const SITES = [
   { name: "azubiothek", url: "https://azubiothek.app", colorScheme: "dark" },
   { name: "challengor", url: "https://challengor.app" },
+  { name: "fabapp", url: "https://annah00k.github.io/fabapp-website/" },
   { name: "co2-zone", url: "https://annah00k.github.io/co2-zone/en" },
-  { name: "counting-site", url: "https://annah00k.github.io/CountingSite/", seconds: 10 },
+  { name: "counting-site", url: "https://annah00k.github.io/CountingSite/",
+    clicks: [
+      'a[href$="/streetCounter"]', counter(2), counter(2), counterOut(2), counter(0), counterOut(3), BACK,
+      'a[href$="/easyCounter"]', counter(0), counter(0), counter(0), counterOut(0), BACK,
+      'a[href$="/trainCounter"]', counter(0), counter(0), counter(5), counterOut(6), counter(15), BACK,
+    ],
+  },
 ];
 
 const run = (args) => {
@@ -66,7 +80,80 @@ const showFrame = ({ top, step }) => {
   }
 };
 
-async function record(browser, { name, url, seconds, colorScheme }) {
+const SECONDS_TO_MOVE = 0.55;
+const SECONDS_AFTER_CLICK = 0.3;
+const SECONDS_AFTER_LINK = 0.9;
+
+/** Draws the mouse pointer, which screenshots leave out. Pressed, it shrinks and gets a ring. */
+const drawPointer = ({ x, y, isPressed }) => {
+  let pointer = document.getElementById("recorded-pointer");
+  if (!pointer) {
+    pointer = document.createElement("div");
+    pointer.id = "recorded-pointer";
+    pointer.innerHTML =
+      '<svg width="34" height="34" viewBox="0 0 24 24" style="position:absolute;left:-4px;top:-3px"><path d="M3 2l7 19 2.6-7.6L20 11z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>' +
+      '<i style="position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;box-sizing:border-box;border:3px solid #fff;background:#fff3"></i>';
+    pointer.style.cssText = "position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none";
+    // Outside of body, where the site's own rendering does not remove it.
+    document.documentElement.append(pointer);
+  }
+  pointer.style.transform = `translate(${x}px, ${y}px)`;
+  pointer.querySelector("svg").style.transform = isPressed ? "scale(0.85)" : "";
+  pointer.querySelector("i").style.opacity = isPressed ? "1" : "0";
+};
+
+/** Moves a drawn pointer from element to element and clicks. `capture` takes one frame. */
+async function clickThrough(page, clicks, capture) {
+  let pointer = { x: VIEWPORT.width * 0.5, y: VIEWPORT.height * 0.85 };
+  const show = async (seconds, isPressed = false) => {
+    for (let frame = 0; frame < Math.round(seconds * FPS); frame++) {
+      await page.evaluate(drawPointer, { ...pointer, isPressed });
+      await capture();
+    }
+  };
+  await page.mouse.move(pointer.x, pointer.y);
+  await show(REST_SECONDS);
+  for (const selector of clicks) {
+    const element = page.locator(selector);
+    const box = await element.boundingBox();
+    if (!box) throw new Error(`cannot see ${selector}`);
+    const from = pointer;
+    const to = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    const frames = Math.hypot(to.x - from.x, to.y - from.y) < 5 ? 0 : Math.round(SECONDS_TO_MOVE * FPS);
+    for (let frame = 1; frame <= frames; frame++) {
+      const part = (1 - Math.cos((Math.PI * frame) / frames)) / 2;
+      pointer = { x: from.x + (to.x - from.x) * part, y: from.y + (to.y - from.y) * part };
+      await page.mouse.move(pointer.x, pointer.y);
+      await show(1 / FPS);
+    }
+    const isLink = await element.evaluate(({ tagName }) => tagName === "A");
+    const before = page.url();
+    await page.mouse.down();
+    await show(0.14, true);
+    await page.mouse.up();
+    // The next page may load as long as it likes, the video does not show the wait.
+    if (isLink) {
+      await page.waitForURL((address) => address.href !== before, { waitUntil: "commit" });
+      await page.waitForTimeout(800);
+    }
+    await show(isLink ? SECONDS_AFTER_LINK : SECONDS_AFTER_CLICK);
+  }
+  await show(REST_SECONDS);
+}
+
+async function scrollThrough(page, capture) {
+  const distance = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  const scrollSeconds = Math.min(MAX_SECONDS, distance / PIXELS_PER_SECOND);
+  const travel = Math.min(distance, scrollSeconds * PIXELS_PER_SECOND);
+  const frames = Math.round((scrollSeconds + 2 * REST_SECONDS) * FPS);
+  for (let frame = 0; frame < frames; frame++) {
+    const elapsed = frame / FPS - REST_SECONDS;
+    const progress = Math.min(1, Math.max(0, elapsed / scrollSeconds));
+    await capture(travel * soften(progress));
+  }
+}
+
+async function record(browser, { name, url, clicks, colorScheme }) {
   const page = await browser.newPage({ viewport: VIEWPORT, colorScheme });
   await page.clock.install();
   await page.goto(url, { waitUntil: "load", timeout: 60000 });
@@ -83,10 +170,6 @@ async function record(browser, { name, url, seconds, colorScheme }) {
   poster.stdin.end(png);
   await poster.done;
 
-  const distance = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
-  const scrollSeconds = seconds ?? Math.min(MAX_SECONDS, distance / PIXELS_PER_SECOND);
-  const travel = seconds ? 0 : Math.min(distance, scrollSeconds * PIXELS_PER_SECOND);
-  const total = Math.round((scrollSeconds + (travel ? 2 * REST_SECONDS : 0)) * FPS);
   const lossless = file("mkv");
   const { stdin, done } = run([
     "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(FPS), "-i", "-",
@@ -94,14 +177,17 @@ async function record(browser, { name, url, seconds, colorScheme }) {
   ]);
 
   await page.clock.pauseAt(new Date(Date.now() + 60000));
-  for (let frame = 0; frame < total; frame++) {
-    const elapsed = frame / FPS - (travel ? REST_SECONDS : 0);
-    const progress = Math.min(1, Math.max(0, elapsed / scrollSeconds));
-    await page.evaluate(showFrame, { top: travel * soften(progress), step: 1000 / FPS });
+  let total = 0;
+  const capture = async (top = 0) => {
+    await page.evaluate(showFrame, { top, step: 1000 / FPS });
     await page.clock.runFor(Math.round(1000 / FPS));
     const jpeg = await page.screenshot({ type: "jpeg", quality: 92 });
     if (!stdin.write(jpeg)) await new Promise((resolve) => stdin.once("drain", resolve));
-  }
+    total++;
+  };
+
+  if (clicks) await clickThrough(page, clicks, capture);
+  else await scrollThrough(page, capture);
   stdin.end();
   await done;
   await page.close();

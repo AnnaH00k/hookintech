@@ -1,9 +1,10 @@
 import { FEATURED_LINKS } from "@/data/links";
 import CircuitBackground from "./components/CircuitBackground";
 import Footer from "./components/footer";
-import ClosingSection from "./components/landing/ClosingSection";
+import HiddenStartButton from "./components/HiddenStartButton";
 import Hero from "./components/landing/Hero";
 import LabCard from "./components/landing/LabCard";
+import LabPhotos from "./components/landing/LabPhotos";
 import LinkCards from "./components/landing/LinkCards";
 import ProjectWall from "./components/landing/ProjectWall";
 import Section from "./components/landing/Section";
@@ -27,7 +28,8 @@ export default function Home() {
           <LabCard />
         </Section>
         <TeamSelect />
-        <ClosingSection />
+        <LabPhotos />
+        <HiddenStartButton />
       </main>
       <Footer />
     </div>

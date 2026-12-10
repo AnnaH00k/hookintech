@@ -57,6 +57,27 @@ export const CHALLENGOR: Showcase = {
   preview: PREVIEWS.challengor,
 };
 
+export const FABAPP: Showcase = {
+  id: "fabapp",
+  name: "FABapp",
+  headline: "Ready for the pool attendant exam.",
+  story:
+    "Pool attendants in Germany train for a final exam in four subjects. FABapp has question sets for all of them. Answer in your own words or pick from a list, then check the solution and its sources.",
+  facts: [
+    "Covers rescue and swimming, pool operations, pool technology, and economics and social studies",
+    "Make your own question sets and share them",
+  ],
+  links: [
+    { label: "Visit the FABapp website", href: PREVIEWS.fabapp.url },
+    {
+      label: "Google Play",
+      href: "https://play.google.com/store/apps/details?id=tech.hookin.fabapp",
+    },
+    { label: "App Store", href: "https://apps.apple.com/us/app/fabapp/id6759299495" },
+  ],
+  preview: PREVIEWS.fabapp,
+};
+
 /** A project without a story of its own yet. */
 const simple = (id: string, preview: Preview): Showcase => ({
   id,
@@ -72,6 +93,7 @@ const simple = (id: string, preview: Preview): Showcase => ({
 export const PROJECTS: Showcase[] = [
   AZUBIOTHEK,
   CHALLENGOR,
+  FABAPP,
   simple("co2-zone", PREVIEWS.co2Zone),
   simple("counting-site", PREVIEWS.countingSite),
 ];
@@ -80,6 +102,26 @@ export const VR_LIBRARY = {
   id: "vr-library",
   name: "VR Library",
   description:
-    "An experiment in Unreal Engine: a reading room you enter with a headset and walk through with your bare hands.",
+    "An experiment in Unreal Engine: a reading room you enter with a headset and walk through with your bare hands. Behind a door waits the focus room, a desk where up to six screens show your real Windows desktop live.",
   image: { src: "/images/vr/hall.webp", alt: "The library hall seen from the gallery" },
 };
+
+/** Square photos from the lab. */
+export const LAB_PHOTOS = [
+  {
+    src: "/images/lab/maddox-laptop.webp",
+    alt: "Maddox, a black and white cat, asleep next to a laptop and a script",
+  },
+  {
+    src: "/images/lab/rocko-desk.webp",
+    alt: "Rocko, a black cat, lying on a lap in front of the keyboard",
+  },
+  {
+    src: "/images/lab/teddy-play.webp",
+    alt: "Teddy, a tabby cat, on the floor biting the string of a cat toy",
+  },
+  {
+    src: "/images/lab/nap.webp",
+    alt: "Anna and Rocko asleep next to a laptop and a pile of textbooks",
+  },
+];

@@ -24,6 +24,13 @@ const previews = {
     address: "challengor.app",
     file: "challengor",
   },
+  fabapp: {
+    name: "FABapp",
+    description: "Learning app for pool attendants",
+    url: "https://annah00k.github.io/fabapp-website/",
+    address: "annah00k.github.io/fabapp-website",
+    file: "fabapp",
+  },
   co2Zone: {
     name: "CO2 Zone",
     description: "University project demo",

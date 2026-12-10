@@ -4,7 +4,7 @@ import Card, { CardTitle } from "../Card";
 /** A grid of cards, without a section of its own. */
 export default function LinkCards({ links }: { links: LinkCard[] }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {links.map(({ title, description, href }) => (
         <li key={href}>
           <Card href={href}>
