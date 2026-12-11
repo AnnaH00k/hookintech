@@ -6,13 +6,11 @@ import org.jetbrains.compose.web.dom.Header
 import org.jetbrains.compose.web.dom.Nav
 import org.jetbrains.compose.web.dom.Text
 import tech.hookin.hookintech.content.Company
-import tech.hookin.hookintech.content.Icon
 import tech.hookin.hookintech.content.Navigation
 import tech.hookin.hookintech.content.Page
 import tech.hookin.hookintech.content.Picture
 import tech.hookin.hookintech.content.Target
 import tech.hookin.hookintech.web.Router
-import tech.hookin.hookintech.web.ui.IconView
 import tech.hookin.hookintech.web.ui.LinkTo
 import tech.hookin.hookintech.web.ui.PictureView
 import tech.hookin.hookintech.web.ui.aria
@@ -43,20 +41,4 @@ fun SiteHeader() = Header({ css("fixed inset-x-0 top-0 z-50 bg-background/80 bac
         css("h-px bg-edge")
         hideFromReaders()
     })
-}
-
-/** The only thing at the top of a page with a look of its own: the way back. */
-@Composable
-fun BackHeader(frame: String, button: String) = Header {
-    Nav {
-        Div({ css("flex flex-row items-center justify-center py-4 px-2 gap-2 w-full $frame") }) {
-            LinkTo(
-                Target.To(Page.WorldChange),
-                "sm:text-lg text-md text-center rounded-lg px-3 py-1 $button",
-                { aria("label", "Back") },
-            ) {
-                IconView(Icon.House, 32)
-            }
-        }
-    }
 }

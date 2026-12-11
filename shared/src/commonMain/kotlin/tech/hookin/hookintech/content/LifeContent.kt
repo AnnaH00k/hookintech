@@ -1,78 +1,69 @@
 package tech.hookin.hookintech.content
 
 object LifeContent {
-    const val TITLE = "Hooked0nLife"
+    const val DEDICATION = "For Andreas & Gertrud Höök"
+    const val MOTTO = "Improving lives, honoring legacies."
     const val INTRO =
-        "Hooked0nLife is a vision I’m passionate about for optimizing life in honor of my grandparents and in preparation for my parents' future needs. Though none of these ideas have been implemented yet, I am planning to focus on revolutionizing living spaces through sustainable buildings and advanced technologies. My goal is to create solutions for efficient food delivery, healthcare, and specialized care, promoting self-care, sustainability, and affordable living options for all, especially as we all age."
-    const val MOTTO = "\"Improving lives, honoring legacies.\""
-    const val GOALS = "Goals"
-    const val MORE = "Learn More Soon"
-    const val ACCESS = "Ensuring Accessible Living Quarters"
-    const val ACCESS_INTRO =
-        "To bring these ideas to life, I plan to make living spaces accessible and affordable for everyone. My approach includes:"
+        "This vision began with our founder's grandparents, and with the question of how their children would like to grow old. Nothing of it is built yet. This is what we'd like to build."
+    const val MODEL = "One home, taken apart"
+    const val MODEL_INTRO = "Scroll to lift the roof and look at what makes a home easier to live in."
+    const val MODEL_END = "Put back together, it's simply home."
+    const val GOALS = "What we are working towards"
+    const val ACCESS = "A good home has to be affordable"
+    const val ACCESS_INTRO = "The cleverest house helps nobody who can't pay for it. These are ways we'd like to try."
 
     val goals = listOf(
-        "Develop sustainable AI-integrated buildings (planned for the future).",
-        "Innovate AI solutions for food delivery, healthcare, and elder care (future goal).",
-        "Create an advanced Alexa-like system to combat boredom and cognitive decline (a future initiative).",
-        "Integrate farming and natural spaces into living environments (part of the long-term plan).",
-        "Design accessible bungalows with automated systems for mobility-impaired individuals (a future endeavor).",
-        "Enhance quality of life for the elderly in honor of Andreas & Gertrud Höök (long-term vision).",
-        "Promote self-care and sustainable living (a future goal).",
-        "Ensure affordable, comfortable living for all, especially in old age (part of the future plan).",
+        "Sustainable buildings that use AI with care",
+        "Help with food delivery, healthcare and elder care",
+        "A voice assistant against boredom, and for a clear head",
+        "Farming and green spaces close to where people live",
+        "Bungalows that people with limited mobility run by themselves",
+        "A better life in old age, in honor of Andreas and Gertrud Höök",
+        "Room for self-care and a sustainable everyday life",
+        "Affordable, comfortable living for all",
     )
 
+    /** In the order of the parts of [tech.hookin.hookintech.visions.Models.bungalow]. */
     val features = listOf(
-        Passage(
-            "Wide Doorways",
-            "Ensure easy access for wheelchair users and those with mobility challenges by incorporating wide doorways throughout the living space (planned for future implementation).",
-        ),
-        Passage(
-            "Adjustable Countertops",
-            "Design countertops that can be adjusted for different user heights and needs to ensure maximum comfort and functionality (a long-term goal).",
-        ),
-        Passage(
-            "Accessible Bathrooms",
-            "Implement bathrooms with features like grab bars and ample space to ensure ease of use and safety (future project).",
-        ),
-        Passage(
-            "Automated Lighting",
-            "Use voice commands or remote controls to manage lighting, simplifying navigation and enhancing convenience (a future goal).",
-        ),
-        Passage(
-            "Wheelchair-Friendly Flooring",
-            "Incorporate smooth and level flooring surfaces to facilitate easier movement for wheelchair users (future plan).",
-        ),
-        Passage(
-            "Accessible Outdoor Spaces",
-            "Design outdoor areas that are comfortable and well-lit, encouraging relaxation and social interaction (part of the future vision).",
-        ),
-        Passage(
-            "AI-Powered Smart Home Controls",
-            "Implement AI systems that adapt to user preferences for enhanced comfort and ease (a future initiative).",
-        ),
-        Passage(
-            "AI-Powered Health Monitoring Systems",
-            "Develop real-time health monitoring systems with emergency alerts (a future development).",
-        ),
-        Passage(
-            "AI-Assisted Virtual Companionship",
-            "Create virtual companions for conversation, reminders, and mental stimulation (a long-term goal).",
-        ),
+        Passage("Wide Doorways", "Every door lets a wheelchair through, with room to spare for the elbows."),
+        Passage("Adjustable Countertops", "The kitchen rises and sinks, so that everyone can cook, standing or sitting."),
+        Passage("Accessible Bathrooms", "Grab bars where hands look for them, and space to turn around."),
+        Passage("Automated Lighting", "A word is enough, and the way to the kitchen is bright at three in the morning."),
+        Passage("Wheelchair-Friendly Flooring", "Smooth and level from the front door to the garden. No step anywhere."),
+        Passage("Accessible Outdoor Spaces", "A garden with light, wide paths and a bench where neighbors stop by."),
+        Passage("Smart Home Controls", "The house learns what its people like, and keeps quiet about it."),
+        Passage("Health Monitoring", "It notices when something is wrong, and calls for help in time."),
+        Passage("Virtual Companionship", "Someone to talk to, who remembers the appointment and the name of the actor."),
     )
+
+    class Measures(val title: String, val items: List<String>)
 
     val measures = listOf(
-        "Developing a tiered pricing model based on income levels to ensure affordability.",
-        "Offering subsidies and financial aid through partnerships with governmental and non-governmental organizations.",
-        "Implementing sustainable energy use and efficient design to reduce costs.",
-        "Creating community-supported agriculture (CSA) programs for sustainable and affordable food sources.",
-        "Encouraging volunteerism and community involvement to foster a sense of belonging and reduce operational costs.",
-        "Incorporating universal design principles to ensure inclusivity for all residents.",
-        "Developing a sustainable funding model through public-private partnerships.",
-        "Securing grants and subsidies from government agencies and philanthropic organizations.",
-        "Implementing tax incentives and credits for sustainable building practices.",
-        "Exploring low-interest loans and financing options tailored to sustainable housing projects.",
-        "Partnering with impact investors interested in social and environmental sustainability.",
-        "Crowdfunding campaigns to engage community support and raise funds for accessibility features.",
+        Measures(
+            "Share the cost",
+            listOf(
+                "Prices that depend on income",
+                "Subsidies and grants from governments and foundations",
+                "Low-interest loans for sustainable housing",
+                "Partnerships between public and private owners",
+            ),
+        ),
+        Measures(
+            "Share the work",
+            listOf(
+                "Community-supported agriculture for fresh, affordable food",
+                "Volunteers and neighbors who look after each other",
+                "Crowdfunding for what makes a home accessible",
+                "Investors who care about people and the planet",
+            ),
+        ),
+        Measures(
+            "Build it well",
+            listOf(
+                "Universal design, so that nobody is left out",
+                "Sustainable energy and efficient plans that save money",
+                "Tax credits for sustainable building",
+            ),
+        ),
     )
 }

@@ -15,7 +15,7 @@
 The HookInTech website and its apps for Android and iPhone, all in Kotlin.
 
 - **Live:** [hookintech.com](https://hookintech.com/)
-- **World Change:** [hookintech.com/worldChange](https://hookintech.com/worldChange)
+- **Visions:** [hookintech.com/visions](https://hookintech.com/visions)
 
 ## Structure
 

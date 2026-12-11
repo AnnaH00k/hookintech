@@ -11,14 +11,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import tech.hookin.hookintech.app.frame.BackButton
-import tech.hookin.hookintech.app.frame.BackHeader
 import tech.hookin.hookintech.app.frame.SiteHeader
 import tech.hookin.hookintech.app.frame.StatusBarShade
 import tech.hookin.hookintech.app.pages.PageView
@@ -57,11 +55,9 @@ fun App() {
 private fun Top(page: Page) {
     if (page in brightPages) StatusBarShade()
     when (page) {
-        Page.Hookbook, Page.FabApp -> BackButton()
-        Page.HookedOnLife -> BackHeader(Color(0xFFC4B8AC), Color(0xFF7E674E))
-        Page.HookedOnPolitics -> BackHeader(Color.White, Color(0xFF4E577E))
+        Page.FabApp -> BackButton()
         else -> SiteHeader(page)
     }
 }
 
-private val brightPages = setOf(Page.FabApp, Page.HookedOnLife)
+private val brightPages = setOf(Page.FabApp)

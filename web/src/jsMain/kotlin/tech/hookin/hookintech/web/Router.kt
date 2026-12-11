@@ -16,7 +16,15 @@ object Router {
         private set
 
     fun start() {
+        if (!isPrerendering) leaveFormerAddress()
         window.addEventListener("popstate", { page = Page.ofPath(currentPath()) })
+    }
+
+    /** A page that was opened by an address it had before shows the one it has now. */
+    private fun leaveFormerAddress() {
+        val page = page ?: return
+        if (currentPath().trim('/') !in page.formerPaths) return
+        window.history.replaceState(null, "", asset(page.path) + window.location.search + window.location.hash)
     }
 
     fun addressOf(target: Target): String = when (target) {

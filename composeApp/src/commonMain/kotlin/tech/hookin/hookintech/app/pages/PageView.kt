@@ -6,7 +6,7 @@ import tech.hookin.hookintech.content.Ideas
 import tech.hookin.hookintech.content.Page
 import tech.hookin.hookintech.content.PageOverview
 import tech.hookin.hookintech.content.Studies
-import tech.hookin.hookintech.content.WorldChange
+import tech.hookin.hookintech.content.Visions
 
 @Composable
 fun PageView(page: Page) = when (page) {
@@ -15,10 +15,11 @@ fun PageView(page: Page) = when (page) {
     Page.ExternalProjects -> ExternalProjectsPage()
     Page.FabApp -> FabAppPage()
     Page.Hookbook -> HookbookPage()
-    Page.HookedOnLife -> HookedOnLifePage()
-    Page.HookedOnPolitics -> HookedOnPoliticsPage()
     Page.Ideas -> IdeasPage()
     Page.PageOverview -> PageOverviewPage()
     Page.Studies -> StudiesPage()
-    Page.WorldChange -> WorldChangePage()
+    Page.Visions -> VisionsPage()
+    Page.Knowledge, Page.Politichiv, Page.HookedOnLife, Page.Nature, Page.Energy, Page.Food, Page.Oceans, Page.Space,
+    Page.Creativity,
+    -> VisionPage(Visions.of(page)!!)
 }

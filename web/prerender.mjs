@@ -77,11 +77,15 @@ async function render(name) {
 
 const home = await render("");
 const listOfPages = / data-pages="([^"]*)"/;
+const listOfFormerPages = / data-former-pages="([^"]*)"/;
 const pages = home.match(listOfPages)[1].split(",");
+// Addresses that pages had before. They name the new one as the right one.
+const formerPages = home.match(listOfFormerPages)[1].split(",");
 
-const save = (name, html) => writeFileSync(path.join(site, `${name}.html`), html.replace(listOfPages, ""));
+const save = (name, html) =>
+  writeFileSync(path.join(site, `${name}.html`), html.replace(listOfPages, "").replace(listOfFormerPages, ""));
 save("index", home);
-for (const name of pages.filter(Boolean)) save(name, await render(name));
+for (const name of [...pages, ...formerPages].filter(Boolean)) save(name, await render(name));
 save("404", await render("404"));
 
 const addresses = pages.map((name) => `  <url><loc>${ADDRESS}/${name}</loc></url>`);
@@ -97,4 +101,4 @@ writeFileSync(path.join(site, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: 
 
 server.close();
 rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
-console.log(`Saved ${pages.length + 1} pages under ${base} in ${path.relative(process.cwd(), site)}`);
+console.log(`Saved ${pages.length + formerPages.length + 1} pages under ${base} in ${path.relative(process.cwd(), site)}`);

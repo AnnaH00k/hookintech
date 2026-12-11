@@ -1,7 +1,6 @@
 package tech.hookin.hookintech.app.frame
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,22 +12,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import tech.hookin.hookintech.app.LocalNavigator
 import tech.hookin.hookintech.app.LocalWindow
 import tech.hookin.hookintech.app.Palette
-import tech.hookin.hookintech.app.ui.IconView
 import tech.hookin.hookintech.app.ui.PictureView
 import tech.hookin.hookintech.app.ui.RoundButton
 import tech.hookin.hookintech.app.ui.Size
@@ -82,23 +75,6 @@ fun SiteHeader(page: Page) = Column(Modifier.fillMaxWidth().background(Palette.b
 fun StatusBarShade() = Box(
     Modifier.fillMaxWidth().height(headerHeight() - HEIGHT).background(Palette.background.copy(alpha = 0.6f)),
 )
-
-/** The way back, at the top of a page with a look of its own. */
-@Composable
-fun BackHeader(color: Color, background: Color) = Box(
-    Modifier.fillMaxWidth().padding(top = headerHeight() - HEIGHT).padding(16.dp),
-    contentAlignment = Alignment.Center,
-) {
-    val navigator = LocalNavigator.current
-    Box(
-        Modifier
-            .clip(RoundedCornerShape(8.dp))
-            .background(background)
-            .clickable(role = Role.Button) { navigator.goBack() }
-            .semantics { contentDescription = "Back" }
-            .padding(horizontal = 12.dp, vertical = 4.dp),
-    ) { IconView(Icon.House, 32.dp, color) }
-}
 
 /** The way back on a page without a header. */
 @Composable

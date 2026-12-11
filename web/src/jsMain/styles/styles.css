@@ -255,6 +255,471 @@ html:has(dialog[open]) {
   }
 }
 
+/* Visions: the welcome fades as the globe bursts, then the three acts come out of the dust.
+   --progress runs from 0 to 1 (see BurstingGlobe) */
+.visions-welcome {
+  --shown: clamp(0, 1 - var(--progress, 0) * 7, 1);
+  opacity: var(--shown);
+  transform: translateY(calc((1 - var(--shown)) * -3rem));
+}
+
+.visions-act {
+  --shown: clamp(0, (var(--progress, 0) - 0.24 - var(--index) * 0.17) * 9, 1);
+  opacity: var(--shown);
+  transform: translateX(calc((1 - var(--shown)) * 4rem));
+}
+
+.still-globe {
+  background-size: 100%;
+  filter: grayscale(0.4) sepia(0.4) hue-rotate(40deg);
+}
+
+/* The cards that SpiralGallery winds up */
+.spiral {
+  perspective: 1500px;
+  perspective-origin: 50% 46%;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.spiral-card {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  width: min(60vw, 36vh, 24rem);
+  filter: brightness(var(--light, 1));
+  will-change: transform;
+}
+
+.spiral-card .card-name {
+  opacity: var(--name, 1);
+}
+
+@media (min-width: 1024px) {
+  .spiral {
+    left: 38%;
+  }
+
+  .spiral-card {
+    top: 52%;
+    width: min(26vw, 50vh, 24rem);
+  }
+}
+
+/* The words about a model that comes apart (see ExplodedView) */
+.exploded-words {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.3s,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.exploded-words.is-shown {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.15s;
+}
+
+@media (min-width: 1024px) {
+  .exploded-words {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* A sketch pad. Its sheets flip over the rings, as far as --turn says (see SketchPad) */
+.sketch-view {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  /* The site's header lies over the top. */
+  padding: 5rem 1rem 1.25rem;
+}
+
+.sketch-pad {
+  position: relative;
+  flex: 1 1 0;
+  width: 100%;
+  max-width: 68rem;
+  max-height: 42rem;
+}
+
+.sketch-pad > ul {
+  perspective: 2200px;
+  perspective-origin: 50% 30%;
+}
+
+.sketch-sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2.75rem 1.25rem 1.25rem;
+  border-radius: 0.5rem 0.5rem 1rem 1rem;
+  color: #26321a;
+  background: #d7e0c5;
+  box-shadow: 0 0 0 1px rgb(10 17 9 / 0.2);
+  transform-origin: 50% 0;
+  transform: rotateX(calc(var(--turn, 0) * 100deg));
+  opacity: clamp(0, (1 - var(--turn, 0)) * 5, 1);
+}
+
+.sketch-sheet:nth-child(even) {
+  background: #cdd8b8;
+}
+
+.sheet-demo {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #0a1109;
+  touch-action: pan-y;
+}
+
+.sheet-demo canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Wires that go through holes at the top of the sheets */
+.sketch-rings {
+  position: absolute;
+  z-index: 20;
+  top: -0.75rem;
+  left: 1rem;
+  right: 1rem;
+  height: 2.25rem;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 43%, #7c9838 43% 48%, #a9c25f 48% 57%, transparent 57%) 0 0 / 2rem 1.75rem repeat-x,
+    radial-gradient(circle at 50% 1.75rem, #0a1109 0.3rem, transparent 0.33rem) 0 0 / 2rem 100% repeat-x;
+}
+
+@media (min-width: 768px) {
+  .sketch-view {
+    gap: 2.5rem;
+    padding: 6rem 1.5rem 2rem;
+  }
+
+  .sketch-sheet {
+    flex-direction: row;
+    gap: 3rem;
+    padding: 3.5rem 2.5rem 2.5rem;
+  }
+
+  .sheet-words {
+    display: flex;
+    flex: 0 0 42%;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 740px) {
+  .sheet-description {
+    display: none;
+  }
+}
+
+/* Letters instead of a picture */
+.ascii-picture {
+  overflow: hidden;
+  margin: 0;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  font-weight: 700;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  user-select: none;
+}
+
+/* Hookbook: the letters have the colors of the photo that takes their place while scrolling */
+.story-letters {
+  --shown: clamp(0, 1.9 - var(--progress, 0) * 3, 1);
+  opacity: var(--shown);
+  color: transparent;
+  background: url("images/visions/story-large.webp") center / cover;
+  background-clip: text;
+  filter: brightness(1.7);
+}
+
+.story-world {
+  --shown: clamp(0, (var(--progress, 0) - 0.15) * 2.6, 1);
+  opacity: var(--shown);
+  transform: scale(calc(1 + var(--progress, 0) * 0.12));
+}
+
+.draft-rough {
+  color: #4a3c31;
+  background: #d8c8ab;
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+}
+
+.draft-finished {
+  color: #2d2016;
+  background: #f5f0e8;
+}
+
+/* Strips that make room for the one that was chosen */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  height: calc(var(--count) * 3.75rem + 16rem);
+}
+
+.accordion-strip {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  text-align: left;
+  color: #d7e0c5;
+  transition: flex-grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.accordion-strip[aria-expanded="true"] {
+  flex-grow: 6;
+}
+
+.accordion-strip:focus-visible {
+  outline: 2px solid #d7e0c5;
+  outline-offset: 2px;
+}
+
+.accordion-spine {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: opacity 0.3s;
+}
+
+.accordion-words {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 5rem 1.5rem 1.5rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+[aria-expanded="true"] > .accordion-spine {
+  opacity: 0;
+}
+
+[aria-expanded="true"] > .accordion-words {
+  opacity: 1;
+  transition: opacity 0.4s 0.3s;
+}
+
+.accordion-photos .accordion-spine {
+  background: rgb(10 17 9 / 0.55);
+}
+
+.accordion-photos .accordion-words {
+  background: linear-gradient(to top, #0a1109, rgb(10 17 9 / 0.75) 60%, transparent);
+}
+
+.accordion-books.accordion {
+  max-height: 40rem;
+}
+
+.accordion-books .accordion-strip {
+  color: #f0e4d0;
+  background: linear-gradient(90deg, #2d2016, #4a3c31 12%, #3a2a1c 88%, #2d2016);
+  border: 1px solid #4a3c31;
+}
+
+.accordion-books .accordion-strip:nth-child(3n + 2) {
+  background: linear-gradient(90deg, #33200f, #5c3d22 12%, #472e19 88%, #33200f);
+}
+
+.accordion-books .accordion-strip:nth-child(3n) {
+  background: linear-gradient(90deg, #26210f, #4d4526 12%, #3a341c 88%, #26210f);
+}
+
+.accordion-books .font-display {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+}
+
+@media (min-width: 1024px) {
+  .accordion {
+    flex-direction: row;
+    height: min(70vh, 40rem);
+  }
+
+  .accordion-books.accordion {
+    height: 27rem;
+  }
+
+  .accordion-spine {
+    padding: 1.75rem 0;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  /* So wide that the lines stay as they are while the strip grows */
+  .accordion-words {
+    width: max(22rem, 28vw);
+    right: auto;
+    padding: 5rem 2rem 2rem;
+  }
+
+  .accordion-photos .accordion-words {
+    width: auto;
+    right: 0;
+  }
+
+  .accordion-photos .accordion-words > * {
+    width: max(20rem, 28vw);
+  }
+}
+
+/* Two pictures and the border between them, at --split */
+.before-after {
+  isolation: isolate;
+}
+
+.before-after:not(.absolute) {
+  position: relative;
+}
+
+.before-after-cover {
+  clip-path: inset(0 0 0 var(--split));
+}
+
+.before-after-slider {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.before-after-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  z-index: 5;
+  width: 2px;
+  margin-left: -1px;
+  background: #d7e0c5;
+}
+
+.before-after-handle::after {
+  content: "↔";
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  color: #0a1109;
+  background: #d7e0c5;
+  font-size: 1.5rem;
+  transform: translate(-50%, -50%);
+}
+
+.before-after-slider:focus-visible ~ .before-after-handle::after {
+  outline: 3px solid #a9c25f;
+  outline-offset: 3px;
+}
+
+/* A walk between firs to the cabin in the photo */
+.forest-view {
+  object-position: 14% 100%;
+  transform-origin: 24% 90%;
+  transform: scale(calc(1 + var(--progress, 0) * 0.8));
+}
+
+.forest-words {
+  opacity: clamp(0, 1 + (0.5 - var(--progress, 0)) * 4, 1);
+}
+
+.forest-row {
+  position: absolute;
+  bottom: -4%;
+  width: max(52%, 24rem);
+  height: 104%;
+  transform: translateX(calc(var(--progress, 0) * var(--speed) * 75vw)) scale(calc(1 + var(--progress, 0) * var(--grow) * 0.5));
+}
+
+.forest-left {
+  right: 49%;
+  transform-origin: 100% 100%;
+}
+
+.forest-right {
+  left: 49%;
+  transform-origin: 0 100%;
+}
+
+/* The files of an archive */
+.folder {
+  display: flex;
+  flex-direction: column;
+}
+
+.folder-tab {
+  width: 5.5rem;
+  height: 2rem;
+  padding: 0.4rem 1rem 0;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: #1a2310;
+  color: #a9c25f;
+  font-weight: 700;
+}
+
+.folder-body {
+  padding: 1.75rem;
+  border-radius: 0 1rem 1rem 1rem;
+  background: #1a2310;
+}
+
+.folder-step {
+  position: sticky;
+  top: calc(5rem + var(--index) * 2rem);
+  margin-bottom: 1.5rem;
+}
+
+.folder-step > .folder-tab {
+  margin-left: calc(var(--index) * min(16vw, 7rem));
+  border: 1px solid #2f3d1c;
+  border-bottom: 0;
+}
+
+.folder-step > .folder-body {
+  border: 1px solid #2f3d1c;
+  border-radius: 1rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .shimmer-band,
   .shimmer-content,
@@ -270,5 +735,13 @@ html:has(dialog[open]) {
 
   .tree-growing .tree-body {
     mask-image: none;
+  }
+
+  .accordion-strip {
+    transition: none;
+  }
+
+  .folder-step {
+    position: static;
   }
 }

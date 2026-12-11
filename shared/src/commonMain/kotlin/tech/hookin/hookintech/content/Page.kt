@@ -8,27 +8,43 @@ enum class Page(
     val description: String,
     /** Other pages exist, but are not in the overview. */
     val isListed: Boolean = true,
+    /** Addresses it had before. They still lead here. */
+    val formerPaths: List<String> = emptyList(),
 ) {
     Home("", "apps, websites and virtual worlds", Company.DESCRIPTION),
     DataSecurity("datasecurity", "Datasecurity", "How ${Company.name} handles personal information."),
     Hookbook(
         "hookbook",
         "Hookbook",
-        "HookBook: your creative sanctuary for crafting compelling narratives.",
+        "Hookbook: a place to write stories, and to bring worlds to life. Coming up at ${Company.name}.",
     ),
     HookedOnLife(
-        "hooked0nlife",
-        "Hooked0nLife",
+        "hookedonlife",
+        "HookedOnLife",
         "A vision of sustainable, accessible and affordable living for all, especially as we age.",
+        formerPaths = listOf("hooked0nlife"),
     ),
-    HookedOnPolitics("hooked0npolitics", "Hooked0nPolitics", "${PoliticsContent.INTRO}."),
+    Politichiv(
+        "politichiv",
+        "Politichiv",
+        "${PoliticsContent.INTRO}.",
+        formerPaths = listOf("hooked0npolitics"),
+    ),
+    Knowledge("knowledge", "Knowledge", "A vision of knowledge within everyone's reach."),
+    Nature("nature", "Natural Living", "A vision of homes that belong in their landscape."),
+    Energy("energy", "Energy", "A vision of power from sun and wind, shared by everyone."),
+    Food("food", "Food", "A vision of healthy food, grown close to the people who eat it."),
+    Oceans("oceans", "Oceans", "A vision of clean seas and reefs that grow back."),
+    Space("space", "Space", "A vision of a clear sky, and of space technology that helps the Earth."),
+    Creativity("creativity", "Creativity", "How stories, pictures and play help to make the world better."),
     Ideas("ideas", "Meine Ideen", "Ideen für Apps, Webseiten, Videos und Geschichten von ${Company.name}."),
     PageOverview("pageOverview", "All pages", "Every page of ${Company.name} in one list."),
     Studies("studys", "Path to Innovation", "Study programs that help to change the world, and where to find them."),
-    WorldChange(
-        "worldChange",
-        "World Change",
-        "Making a positive impact through technology and innovation, from knowledge to oceans and space.",
+    Visions(
+        "visions",
+        "Visions",
+        "Keep what's good, grow what's next: what we strive for, from knowledge to oceans and space.",
+        formerPaths = listOf("worldChange"),
     ),
     FabApp(
         "fabapp",
@@ -49,7 +65,9 @@ enum class Page(
     companion object {
         val listed = entries.filter { it.isListed }
 
-        fun ofPath(path: String): Page? = entries.find { it.path == path.trim('/') }
+        fun ofPath(path: String): Page? = path.trim('/').let { name ->
+            entries.find { it.path == name || name in it.formerPaths }
+        }
     }
 }
 

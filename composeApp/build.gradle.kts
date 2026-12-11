@@ -48,10 +48,15 @@ val collectResources = tasks.register<Sync>("collectResources") {
             "images/HookInTechImageWithoutText.png",
             "images/lab/**",
             "images/points/**",
+            "images/visions/*.webp",
             "images/vr/hall.webp",
             "videos/*.mp4",
             "videos/*.webp",
         )
+        // Too large for a phone, except for those that fill it.
+        val large = setOf("coal-large.webp", "energy-revolution-large.webp", "story-large.webp")
+        exclude("images/visions/earth.webp")
+        exclude { it.path.startsWith("images/visions/") && it.name.endsWith("-large.webp") && it.name !in large }
         into("files")
     }
     from("src/commonMain/pictures") { into("files/images") }

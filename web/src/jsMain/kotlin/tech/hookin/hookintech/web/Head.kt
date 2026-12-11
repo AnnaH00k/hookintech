@@ -28,7 +28,8 @@ object Head {
 
     /** Tells the build which pages there are. */
     fun listPages() {
-        val paths = Page.entries.joinToString(",") { it.path }
-        (document.documentElement as HTMLElement).setAttribute("data-pages", paths)
+        val root = document.documentElement as HTMLElement
+        root.setAttribute("data-pages", Page.entries.joinToString(",") { it.path })
+        root.setAttribute("data-former-pages", Page.entries.flatMap { it.formerPaths }.joinToString(","))
     }
 }

@@ -14,7 +14,7 @@ object HomeContent {
 
     val links = listOf(
         LinkCard("Hookbook", "Writing Tool Idea", Target.To(Page.Hookbook)),
-        LinkCard("World Change", "Making a difference", Target.To(Page.WorldChange)),
+        LinkCard("Visions", "What we strive for", Target.To(Page.Visions)),
         LinkCard(
             "Photography",
             "Some of my shots for sale on 500px",

@@ -1,69 +1,52 @@
 package tech.hookin.hookintech.content
 
 object PoliticsContent {
-    const val TITLE = "Hooked0nPolitics"
-    const val INTRO = "Imagining a Political Party Based on Scientific Principles"
-    const val JOIN = "Join the Thought Experiment"
+    const val INTRO = "A thought experiment: a political party based on scientific principles"
+    const val JOIN = "Join the thought experiment"
+    const val JOIN_INTRO = "What would your party look into first? Write to us, we'd like to know."
 
-    val reasons = Passage(
-        "Reimagining Governance with Scientific Foundations",
-        "Traditional political systems often struggle with complex global challenges due to a lack of scientific grounding. This section explores a theoretical model for a political party driven by scientific evidence and technological advancements, aimed at improving governance and policy-making.",
-    )
+    /** A drawer of the archive, full of files. */
+    class Drawer(val title: String, val text: String, val files: List<Passage>)
 
-    val problems = listOf(
-        Passage(
-            "Current System Inefficiencies",
-            "Many political systems face challenges such as bureaucratic delays, outdated practices, and slow adaptation to change. This theoretical model proposes leveraging scientific methods to overcome these inefficiencies.",
+    val drawers = listOf(
+        Drawer(
+            "Why politics needs an archive",
+            "Politicians often have to decide on hard questions without the evidence at hand. And afterwards, it's hard to find out why they decided as they did.",
+            listOf(
+                Passage(
+                    "Slow systems",
+                    "Delays, outdated habits and slow change hold many governments back. Scientific methods could help to find out what works, and drop what doesn't.",
+                ),
+                Passage(
+                    "Corruption and accountability",
+                    "Where every decision comes with its reasons and sources, it's harder to hide the wrong ones.",
+                ),
+                Passage(
+                    "Short-term thinking",
+                    "Elections come every few years. The big questions take decades. An archive remembers longer than a term of office.",
+                ),
+            ),
         ),
-        Passage(
-            "Corruption and Accountability",
-            "Addressing issues of corruption and lack of transparency with a scientifically informed approach could lead to more trustworthy and effective governance.",
+        Drawer(
+            "How such a party could work",
+            "This is a thought experiment. It asks what would change if a party followed scientific principles in everything it does.",
+            listOf(
+                Passage("Evidence first", "Research and data come before opinion, and everyone can read them."),
+                Passage("Technology that serves", "Digital tools make government and public services easier to use."),
+                Passage("Open doors", "Every step of a decision is public, from the first draft to the vote."),
+                Passage("The long view", "Sustainable answers win over quick ones."),
+                Passage("Every voice", "People of all kinds take part, not only the loudest."),
+            ),
         ),
-        Passage(
-            "Short-Term vs. Long-Term Focus",
-            "Exploring how scientific principles might shift political focus from short-term gains to long-term, sustainable solutions for pressing global issues.",
-        ),
     )
 
-    val concept = Passage(
-        "Concept of a Scientific Political Party",
-        "This is a thought experiment exploring how a political party could operate if it were based entirely on scientific principles and evidence.",
-    )
-
-    const val FEATURES = "Core Features of the Concept:"
-    val features = listOf(
-        Passage("Evidence-Based Decision Making", "Policies driven by rigorous scientific research and data."),
-        Passage("Technological Integration", "Using technology to enhance governance and public services."),
-        Passage("Enhanced Transparency", "Promoting openness and accountability through transparent processes."),
-        Passage("Focus on Sustainability", "Prioritizing long-term, sustainable policies to address global challenges."),
-        Passage("Inclusive Engagement", "Encouraging broad participation and input from diverse groups."),
-    )
-
-    val implementation = Passage(
-        "Implementing the Concept",
-        "Steps to envision how a scientifically-driven political party might be implemented:",
-    )
+    const val STEPS = "Five steps to get there"
 
     val steps = listOf(
-        Passage(
-            "Step 1: Form a Scientific Council",
-            "Create a council of experts to provide guidance on key policy issues.",
-        ),
-        Passage(
-            "Step 2: Educate Leaders",
-            "Ensure all political leaders have a strong foundation in science and technology.",
-        ),
-        Passage(
-            "Step 3: Develop Public Platforms",
-            "Create platforms for transparent data sharing and public engagement.",
-        ),
-        Passage(
-            "Step 4: Create Policy Frameworks",
-            "Develop frameworks for long-term, science-based policies.",
-        ),
-        Passage(
-            "Step 5: Foster Collaboration",
-            "Encourage collaboration between public and private sectors for technological innovation.",
-        ),
+        Passage("Form a scientific council", "Experts from many fields give advice on the questions that matter most."),
+        Passage("Educate leaders", "Everyone who leads knows the foundations of science and technology."),
+        Passage("Open public platforms", "Data is shared where everyone can see it, question it and add to it."),
+        Passage("Write lasting policies", "Frameworks for the long term, built on what science knows."),
+        Passage("Work together", "Public offices and companies solve problems side by side."),
     )
 }

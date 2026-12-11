@@ -13,12 +13,12 @@ object Navigation {
     val header = listOf(
         Link("Projects", Target.Section(Sections.PROJECTS)),
         Link("Team", Target.Section(Sections.TEAM)),
-        Link("World Change", Page.WorldChange),
+        Link("Visions", Page.Visions),
     )
 
     val footer = listOf(
         Link("Team", Target.Section(Sections.TEAM)),
-        Link("World Change", Page.WorldChange),
+        Link("Visions", Page.Visions),
         Link("All pages", Page.PageOverview),
         Link("Datasecurity", Page.DataSecurity),
     )

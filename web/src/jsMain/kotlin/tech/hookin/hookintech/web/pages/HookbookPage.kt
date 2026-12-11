@@ -1,146 +1,100 @@
 package tech.hookin.hookintech.web.pages
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import kotlin.random.Random
 import org.jetbrains.compose.web.dom.Div
 import org.jetbrains.compose.web.dom.H1
 import org.jetbrains.compose.web.dom.H2
-import org.jetbrains.compose.web.dom.H3
-import org.jetbrains.compose.web.dom.Li
+import org.jetbrains.compose.web.dom.Main
 import org.jetbrains.compose.web.dom.P
 import org.jetbrains.compose.web.dom.Section
-import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
-import org.jetbrains.compose.web.dom.Ul
 import tech.hookin.hookintech.content.HookbookContent
-import tech.hookin.hookintech.content.HookbookContent.Feature
-import tech.hookin.hookintech.content.HookbookContent.FeatureList
-import tech.hookin.hookintech.content.HookbookContent.Motion
-import tech.hookin.hookintech.web.ui.LineIconView
+import tech.hookin.hookintech.web.effects.Accordion
+import tech.hookin.hookintech.web.effects.AsciiPicture
+import tech.hookin.hookintech.web.effects.BeforeAfter
+import tech.hookin.hookintech.web.effects.section
+import tech.hookin.hookintech.web.effects.styleByScroll
+import tech.hookin.hookintech.web.frame.SiteFooter
+import tech.hookin.hookintech.web.prefersStillness
+import tech.hookin.hookintech.web.scene.Cleanup
+import tech.hookin.hookintech.web.ui.LinkTo
+import tech.hookin.hookintech.web.ui.PictureView
 import tech.hookin.hookintech.web.ui.css
-import tech.hookin.hookintech.web.ui.hideFromReaders
 
+private const val HEADING = "max-w-[18ch] font-serif text-4xl font-bold leading-tight text-[#f0e4d0] text-balance sm:text-6xl"
+private const val INTRO = "mt-4 max-w-[52ch] text-lg leading-relaxed sm:text-xl"
+
+/** It looks like an old book, unlike the other pages. */
 @Composable
-fun HookbookPage() = Div({
-    css("flex flex-col items-center justify-center min-h-screen p-8 bg-gradient-to-b from-[#1d150a] via-[#120e0b] to-[#1d150a]")
-}) {
-    Div({ css("max-w-6xl w-full space-y-20") }) {
-        Div({ css("text-center space-y-6") }) {
-            H1({ css("text-6xl font-serif font-bold text-[#b9afa1] tracking-wide drop-shadow-sm") }) {
-                Text(HookbookContent.TITLE)
+fun HookbookPage() = Div({ css("relative isolate bg-[#1d150a] text-[#cbbfae]") }) {
+    Main {
+        Hero()
+        Div({ css("mx-auto max-w-7xl space-y-28 px-6 py-28 sm:space-y-40 sm:py-40") }) {
+            Drafts()
+            Chapters()
+            Section {
+                H2({ css("font-serif text-2xl font-bold text-[#f0e4d0]") }) { Text(HookbookContent.LIBRARY) }
+                P({ css("mt-2 max-w-[52ch] text-lg") }) { Text(HookbookContent.LIBRARY_INTRO) }
+                Div({ css("mt-10") }) {
+                    LinkTo(
+                        HookbookContent.end.target,
+                        "inline-flex min-h-12 items-center rounded-full border border-[#8B7355] px-6 font-semibold text-[#f0e4d0] transition-colors hover:bg-[#2d2016] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0e4d0]",
+                    ) { Text(HookbookContent.end.label) }
+                }
             }
-            H2({ css("text-2xl font-serif text-[#b9afa1] italic") }) { Text(HookbookContent.SUBTITLE) }
-            P({ css("text-lg text-[#b9afa1] max-w-2xl mx-auto") }) { Text(HookbookContent.INTRO) }
         }
-        Section({ css("grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8") }) {
-            for (feature in HookbookContent.features) FeatureCard(feature)
-        }
-        Library()
     }
+    SiteFooter()
 }
 
-private const val CARD =
-    "bg-[#1d150a]/90 backdrop-blur-sm rounded-2xl shadow-[0_8px_30px_rgb(74,60,49,0.06)] border border-[#4A3C31] p-8 cursor-pointer transition-all hover:scale-105 hover:shadow-[0_18px_38px_rgba(139,115,85,0.35)] hover:border-[#8B7355] hover:bg-gradient-to-r hover:from-[#1d150a] hover:via-[#2d2016] hover:to-[#1d150a]"
-
-private val Motion.classes
-    get() = when (this) {
-        Motion.GROW -> "duration-500"
-        Motion.TILT_LEFT -> "hover:rotate-[-2deg] hover:translate-y-1"
-        Motion.TILT_RIGHT -> "duration-700 hover:rotate-1 hover:-translate-y-2"
-    }
-
+/** Letters that become the world they tell about. */
 @Composable
-private fun FeatureCard(feature: Feature) = Div({
-    css("$CARD ${feature.motion.classes} ${if (feature.isInteractive) "group" else ""}")
+private fun Hero() = Section({
+    css("relative ${if (prefersStillness) "h-screen" else "h-[260vh]"}")
+    ref { element ->
+        val cleanup = Cleanup()
+        if (!prefersStillness) element.section().styleByScroll(cleanup)
+        onDispose { cleanup.run() }
+    }
 }) {
-    Div({ css("flex items-center justify-center flex-col text-xl") }) {
-        Div({ css("mb-4 text-[#4A3C31] transition-transform duration-300 group-hover:scale-110") }) {
-            LineIconView(feature.icon, if (feature.hasSmallIcon) "w-10 h-10" else "w-12 h-12")
-        }
-        H3({ css("font-serif font-semibold text-[#b9afa1] group-hover:text-[#8B7355] transition-colors duration-300") }) {
-            Text(feature.title)
-        }
-        P({ css("text-sm text-[#b9afa1] mt-2 text-center leading-relaxed transition-colors duration-300 group-hover:text-[#8B7355]") }) {
-            Text(feature.description)
+    Div({ css("sticky top-0 h-screen overflow-hidden") }) {
+        PictureView(HookbookContent.world, 1600, 900, "${if (prefersStillness) "" else "story-world"} absolute inset-0 h-full w-full object-cover", isUrgent = true)
+        if (!prefersStillness) AsciiPicture(HookbookContent.world, "story-letters absolute inset-0")
+        Div({ css("pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1d150a] via-[#1d150a]/50 to-transparent") })
+        Div({ css("absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-6 pb-16") }) {
+            P({ css("text-lg text-[#f0e4d0]") }) { Text(HookbookContent.status) }
+            H1({ css("mt-2 font-serif text-6xl font-bold text-[#f0e4d0] sm:text-8xl") }) { Text(HookbookContent.TITLE) }
+            P({ css("mt-2 font-serif text-3xl italic text-[#f0e4d0]") }) { Text(HookbookContent.SUBTITLE) }
+            P({ css("mt-5 max-w-[46ch] text-lg leading-relaxed text-[#f0e4d0] sm:text-xl") }) { Text(HookbookContent.INTRO) }
         }
     }
 }
 
 @Composable
-private fun Library() = Section({
-    css("relative overflow-hidden bg-gradient-to-br from-[#1d150a] via-[#4A3C31] to-[#1d150a] backdrop-blur-sm rounded-2xl p-10 shadow-[0_8px_30px_rgb(74,60,49,0.06)] border border-[#271d0f]")
-}) {
-    MagicalBackground()
-    Div({ css("relative z-10") }) {
-        H2({ css("text-3xl font-serif font-bold text-[#b9afa1] mb-8 text-center drop-shadow-[0_0_8px_rgba(245,240,232,0.2)] tracking-wide") }) {
-            Text(HookbookContent.LIBRARY)
-        }
-        Div({ css("grid grid-cols-1 md:grid-cols-2 gap-10") }) {
-            Shelf(HookbookContent.environments, "hover:rotate-1 hover:-translate-y-2")
-            Shelf(HookbookContent.interactions, "hover:rotate-[-1deg] hover:translate-y-2")
-        }
-    }
-}
-
-@Composable
-private fun Shelf(list: FeatureList, motion: String) = Div({
-    css("bg-gradient-to-br from-[#1d150a]/95 to-[#2d2016]/95 backdrop-blur-md p-8 rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.3)] border border-[#4A3C31]/50 hover:border-[#F5F0E8]/20 transition-all duration-500 hover:shadow-[0_12px_40px_rgba(245,240,232,0.08)] hover:scale-105 cursor-pointer hover:bg-gradient-to-r hover:from-[#1d150a] hover:via-[#2d2016] hover:to-[#1d150a] $motion")
-}) {
-    H3({ css("text-2xl font-serif font-semibold text-[#b9afa1] mb-6 tracking-wide transition-colors duration-300 hover:text-[#F5F0E8]") }) {
-        Text(list.title)
-    }
-    Ul({ css("space-y-4 text-[#b9afa1]") }) {
-        for (item in list.items) Li({ css("flex items-center space-x-3") }) {
-            Div({ css("text-[#4A3C31]") }) { LineIconView(list.icon, "w-6 h-6") }
-            Span { Text(item) }
-        }
-    }
-}
-
-private const val STARS = 60
-
-/** Stars, rays of light and the shadows of floating books. */
-@Composable
-private fun MagicalBackground() = Div({
-    css("absolute inset-0 overflow-hidden")
-    hideFromReaders()
-}) {
-    val stars = remember { List(STARS) { Star() } }
-    for (star in stars) Div({
-        css("absolute w-0.5 h-0.5 bg-[#F5F0E8] rounded-full animate-pulse")
-        style {
-            property("top", "${star.top}%")
-            property("left", "${star.left}%")
-            property("animation-delay", "${star.delay}s")
-            property("opacity", "${star.opacity}")
-        }
-    })
-    listOf(25.0, 100.0 / 3, 50.0).forEachIndexed { index, left ->
-        Div({
-            css("absolute top-0 w-px h-full bg-gradient-to-b from-transparent via-[#F5F0E8]/8 to-transparent animate-pulse")
-            style {
-                property("left", "$left%")
-                property("animation-delay", "${index * 2}s")
+private fun Drafts() = Section {
+    H2({ css(HEADING) }) { Text(HookbookContent.DRAFT_TITLE) }
+    P({ css(INTRO) }) { Text(HookbookContent.DRAFT_INTRO) }
+    BeforeAfter(
+        HookbookContent.DRAFT_INTRO,
+        "mt-10 h-[30rem] max-w-5xl overflow-hidden rounded-2xl border border-[#4A3C31] sm:h-96",
+        before = {
+            Div({ css("draft-rough h-full p-7 sm:p-12") }) {
+                P({ css("text-sm font-bold") }) { Text(HookbookContent.DRAFT) }
+                P({ css("mt-4 text-lg leading-8 sm:text-3xl sm:leading-[3rem]") }) { Text(HookbookContent.ROUGH) }
             }
-        })
-    }
-    listOf(8, 12, 16).forEachIndexed { index, top ->
-        Div({
-            css("absolute w-6 h-8 bg-gradient-to-b from-[#8B7355]/10 to-transparent rounded-sm animate-float opacity-25")
-            style {
-                property("top", "$top%")
-                property("left", "${8 + index * 4}%")
-                property("transform", "rotate(${12 - index * 6}deg)")
-                property("animation-delay", "${index}s")
+        },
+        after = {
+            Div({ css("draft-finished h-full p-7 sm:p-12") }) {
+                P({ css("text-right text-sm font-bold") }) { Text(HookbookContent.FINISHED) }
+                P({ css("mt-4 font-serif text-xl leading-8 sm:text-3xl sm:leading-[3rem]") }) { Text(HookbookContent.POLISHED) }
             }
-        })
-    }
+        },
+    )
 }
 
-private class Star {
-    val top = Random.nextDouble(100.0)
-    val left = Random.nextDouble(100.0)
-    val delay = Random.nextDouble(4.0)
-    val opacity = Random.nextDouble(0.1, 0.3)
+@Composable
+private fun Chapters() = Section {
+    H2({ css(HEADING) }) { Text(HookbookContent.CHAPTERS_TITLE) }
+    P({ css("$INTRO mb-10") }) { Text(HookbookContent.CHAPTERS_INTRO) }
+    Accordion(HookbookContent.chapters, "accordion-books")
 }
